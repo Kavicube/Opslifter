@@ -1,9 +1,13 @@
 # Builds the site on every pull request, and deploys to GoDaddy (opslifter.com) when main changes.
 # Needs 3 repository secrets (Settings -> Secrets and variables -> Actions -> New repository secret):
-#   FTP_SERVER    the FTP server shown in cPanel -> FTP Accounts -> Configure FTP Client
-#   FTP_USERNAME  the cPanel FTP account limited to public_html/opslifter.com (e.g. deploy@opslifter.com)
+#   FTP_SERVER    host name ONLY, as shown in cPanel -> FTP Accounts -> Configure FTP Client -> "FTP Server"
+#                 (e.g. ftp.opslifter.com or the server IP). No "ftp://", no "https://", no "/" and no ":21".
+#   FTP_USERNAME  the full cPanel FTP account name, limited to public_html/opslifter.com (e.g. deploy@opslifter.com)
 #   FTP_PASSWORD  that FTP account's password
 # Until all 3 are set, the site is still built and checked, and the deploy step is skipped with a notice.
+#
+# "Timeout (control socket)" = GitHub could not even open the FTP connection (before any login). The
+# "Check FTP connection" step below finds out why and says what to fix, instead of a 30-second timeout.
 name: Build and deploy
 
 on:
@@ -45,14 +49,63 @@ jobs:
         if: env.IS_DEPLOY == 'true' && env.HAS_FTP != 'true'
         run: echo "::warning title=Deploy skipped::Add FTP_SERVER, FTP_USERNAME and FTP_PASSWORD under Settings > Secrets and variables > Actions, then re-run this workflow."
 
+      # 1) Clean the server value (people often paste "ftp://host/" or "host:21"), 2) check DNS, port 21,
+      # TLS and login with curl, and print a clear reason if any of them fails.
+      - name: Check FTP connection
+        id: ftp
+        if: env.IS_DEPLOY == 'true' && env.HAS_FTP == 'true'
+        env:
+          RAW_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          host="$(printf '%s' "$RAW_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#/.*$##; s#:[0-9]+$##')"
+          if [ "$host" != "$(printf '%s' "$RAW_SERVER" | tr -d '[:space:]')" ]; then
+            echo "::warning title=FTP_SERVER cleaned::The secret had a protocol, path or port in it. Using the host name only. Please set FTP_SERVER to the host name only."
+          fi
+          echo "host=$host" >> "$GITHUB_OUTPUT"
+
+          echo "1/3 DNS"
+          if ! ip="$(getent hosts "$host" | awk '{print $1; exit}')" || [ -z "$ip" ]; then
+            echo "::error title=FTP host not found::FTP_SERVER does not resolve. Use the 'FTP Server' value from cPanel > FTP Accounts > Configure FTP Client (e.g. ftp.opslifter.com)."
+            exit 1
+          fi
+          echo "   resolves to $ip"
+
+          echo "2/3 Port 21"
+          if ! timeout 20 bash -c "exec 3<>/dev/tcp/$host/21"; then
+            echo "::error title=Port 21 not reachable from GitHub::$host ($ip) did not answer on port 21. Check that FTP_SERVER is the cPanel FTP server (not a site behind a proxy/CDN). If it is correct, GoDaddy's firewall is blocking GitHub's servers: ask GoDaddy support to allow FTP from GitHub Actions, or deploy with the manual zip upload (UPDATE-SITE.md)."
+            exit 1
+          fi
+          echo "   port 21 is open"
+
+          echo "3/3 TLS + login"
+          set +e
+          curl --silent --show-error --ssl-reqd --insecure --connect-timeout 30 --max-time 90 \
+               --user "$FTP_USER:$FTP_PASS" --list-only "ftp://$host/" > /dev/null
+          rc=$?
+          set -e
+          case $rc in
+            0)  echo "   login OK" ;;
+            67) echo "::error title=FTP login failed::Wrong FTP_USERNAME or FTP_PASSWORD. The username is the full name, e.g. deploy@opslifter.com." ; exit 1 ;;
+            64) echo "::error title=FTPS not offered::The server refused TLS. Change 'protocol: ftps' to 'protocol: ftp' below (less secure) or enable FTPS in cPanel." ; exit 1 ;;
+            *)  echo "::error title=FTP check failed (curl $rc)::Connected to port 21 but the FTPS session failed. Passive ports may be blocked; ask GoDaddy support." ; exit 1 ;;
+          esac
+
       - name: Upload to GoDaddy over FTPS
         if: env.IS_DEPLOY == 'true' && env.HAS_FTP == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.ftp.outputs.host }}
+          port: 21
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
+          # GoDaddy's FTP certificate is for the shared server's name, not opslifter.com
+          security: loose
+          # GoDaddy can be slow to answer; the default 30 s gave "Timeout (control socket)"
+          timeout: 120000
+          log-level: standard
           local-dir: ./out/
           # FTP account's home is public_html/opslifter.com, so upload to its root
           server-dir: ./
