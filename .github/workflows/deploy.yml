@@ -1,8 +1,9 @@
 # Builds the site on every pull request, and deploys to GoDaddy (opslifter.com) when main changes.
-# Needs 3 repository secrets (Settings -> Secrets and variables -> Actions):
-#   FTP_SERVER    e.g. ftp.opslifter.com  (or the server name shown in cPanel -> FTP Accounts)
-#   FTP_USERNAME  the cPanel FTP account limited to public_html/opslifter.com
+# Needs 3 repository secrets (Settings -> Secrets and variables -> Actions -> New repository secret):
+#   FTP_SERVER    the FTP server shown in cPanel -> FTP Accounts -> Configure FTP Client
+#   FTP_USERNAME  the cPanel FTP account limited to public_html/opslifter.com (e.g. deploy@opslifter.com)
 #   FTP_PASSWORD  that FTP account's password
+# Until all 3 are set, the site is still built and checked, and the deploy step is skipped with a notice.
 name: Build and deploy
 
 on:
@@ -17,14 +18,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
+    environment: production
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+      IS_DEPLOY: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
@@ -36,25 +41,12 @@ jobs:
           find out -type d -exec chmod 755 {} +
           find out -type f -exec chmod 644 {} +
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: site
-          path: out/
-          include-hidden-files: true
-          retention-days: 7
-
-  deploy:
-    needs: build
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: out/
+      - name: FTP secrets missing - deploy skipped
+        if: env.IS_DEPLOY == 'true' && env.HAS_FTP != 'true'
+        run: echo "::warning title=Deploy skipped::Add FTP_SERVER, FTP_USERNAME and FTP_PASSWORD under Settings > Secrets and variables > Actions, then re-run this workflow."
 
       - name: Upload to GoDaddy over FTPS
+        if: env.IS_DEPLOY == 'true' && env.HAS_FTP == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
