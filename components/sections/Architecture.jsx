@@ -8,7 +8,7 @@ import { proof } from '@/lib/content';
 const USERS = [
   ['user', 'Employees', 'Employee portal: get help, raise and track tickets'],
   ['headset', 'Fulfillers', 'Agent workspace: investigate, run SOPs, resolve'],
-  ['cog', 'Admins', 'Configure agents, users, settings'],
+  ['cog', 'Platform Owners', 'Pick the model, set approval rules, curate SOPs'],
 ];
 
 const PLATFORM = [
@@ -37,7 +37,7 @@ const SYSTEMS = [
   [sn('ticket'), 'ServiceNow ITSM'],
   [sn('cog'), 'ServiceNow ITOM'],
   [{ logo: '/brand/jira.svg' }, 'Jira and other ITSM tools (custom integration)'],
-  ['briefcase', 'HR and Finance services (add-on modules)'],
+  ['briefcase', 'HR, Finance, Facilities, Procurement, Legal'],
 ];
 
 // Small icon + label row, same icon tile as the boxes in the other columns.
@@ -74,7 +74,7 @@ export default function Architecture() {
           <div className="ad-col">
             <p className="ad-k">Users &amp; channels</p>
             {USERS.map(([i, h, t]) => <Box key={h} icon={i} h={h} t={t} />)}
-            <p className="ad-note">ServiceNow portal and service desk today; Microsoft Teams and mobile next; Slack as a custom integration</p>
+            <p className="ad-note">ServiceNow portal and service desk · Microsoft Teams · Slack</p>
           </div>
 
           <Link2 />
@@ -104,7 +104,7 @@ export default function Architecture() {
 
           <div className="ad-col ad-right">
             <div className="ad-group">
-              <p className="ad-k">AI models · switchable</p>
+              <p className="ad-k">Your choice of LLM · Gemini default</p>
               {MODELS.map(([i, m]) => <Pill key={m} icon={i}>{m}</Pill>)}
             </div>
             <div className="ad-group">

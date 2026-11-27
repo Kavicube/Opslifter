@@ -11,7 +11,7 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="wrap">
         <div className="hero-copy">
-          <h1><span className="h1-pre">AI assistant for ServiceNow ITSM</span>Describe it.<br /><span className="accent">Get it sorted.</span></h1>
+          <h1><span className="h1-pre">AI assistant for ServiceNow</span>Describe it.<br /><span className="accent">Get it sorted.</span></h1>
           <p className="lead">{site.intro}{site.introStrong && <> <strong>{site.introStrong}</strong></>}</p>
           <div className="btns">
             <a className="btn btn-orange" href="/contact/" data-demo data-cta="hero_book">Book a demo <ArrowIcon size={18} /></a>

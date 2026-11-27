@@ -8,7 +8,7 @@ import Logo from './Logo';
 import { PartnerBadge } from './Proof';
 import { CookieSettingsLink } from './CookieConsent';
 
-const PRODUCT = [['How it works', '/#how-it-works'], ['Use cases', '/use-cases/'], ['Architecture', '/#architecture'], ['How we deliver', '/#delivery'], ['Pricing', '/#pricing']];
+const PRODUCT = [['How it works', '/#how-it-works'], ['Use cases', '/use-cases/'], ['Teams + Slack', '/#teams-slack'], ['Departments', '/#departments'], ['Platform Owner', '/#platform-owner'], ['Architecture', '/#architecture'], ['How we deliver', '/#delivery'], ['Pricing', '/#pricing']];
 const RESOURCES = [['All demos', '/videos/'], ...videos.map((v) => [`${v.short} demo`, watchUrl(v)]), ['Security', '/security/'], ['FAQ', '/#faq']];
 // TODO(page): no /cookies/ page exists yet. When one is added (app/cookies/page.jsx), add ['Cookies', '/cookies/'] here.
 const legalLinks = [['Privacy', '/privacy/'], ['Terms', '/terms/']];
@@ -22,7 +22,7 @@ export default function Footer() {
           <Link href="/" aria-label={`${site.name} home`}>
             <Logo loading="lazy" />
           </Link>
-          <p>The AI assistant for IT service management on ServiceNow. Every AI change approved by a person.</p>
+          <p>The AI assistant on ServiceNow for IT, HR, Finance and more. Every AI change approved by a person.</p>
           <div className="foot-social">
             <a href={site.linkedin} aria-label={`${site.company} on LinkedIn`} rel="noopener" target="_blank"><LinkedInIcon /></a>
             <a href={mailto('OpsLifter enquiry')} aria-label={`Email ${site.contactEmail}`}><MailIcon size={18} /></a>

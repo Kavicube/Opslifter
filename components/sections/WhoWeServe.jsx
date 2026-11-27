@@ -10,7 +10,7 @@ const ROLES = [
   ['user', 'Employees', 'Anyone who needs IT help', 'No forms or categories to learn. Just tell the AI the problem.', 'For employees', 'end-user'],
   ['headset', 'Fulfillers', 'Service desk agents', 'The AI investigates and has the right SOP ready to run.', 'For fulfillers', 'fulfiller'],
   ['chart', 'IT leaders', 'IT & service desk heads', 'Fewer tickets, faster resolution and full control over every change.', 'End-to-end', 'end-to-end'],
-  ['cog', 'Platform teams', 'ServiceNow owners', 'AI on the instance you run, with your data, SOPs and approvals.', 'See the architecture', '/#architecture'],
+  ['cog', 'Platform Owners', 'ServiceNow platform teams', 'AI on the instance you already run: your data, your SOPs, your approval rules, your choice of model.', 'Run it', '/#platform-owner'],
 ];
 
 export default function WhoWeServe() {
