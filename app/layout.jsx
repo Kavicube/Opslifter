@@ -22,7 +22,8 @@ export const metadata = {
   openGraph: { siteName: `${site.name} by ${site.company}`, type: 'website', images: [{ url: featuredVideo.poster, width: 1920, height: 1080, alt: 'OpsLifter end-to-end demo' }] },
   twitter: { card: 'summary_large_image' },
 };
-export const viewport = { themeColor: '#011C65' };
+// Dark theme: browser UI colour = --bg, and form controls / scrollbars render dark (<meta name="color-scheme" content="dark">).
+export const viewport = { themeColor: '#0A0F24', colorScheme: 'dark' };
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: site.company, url: site.companyUrl, sameAs: [site.linkedin], email: site.contactEmail },

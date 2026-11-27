@@ -17,6 +17,7 @@ import TeamsSlack from '@/components/sections/TeamsSlack';
 import Departments from '@/components/sections/Departments';
 import PlatformOwner from '@/components/sections/PlatformOwner';
 import StickyActions from '@/components/StickyActions';
+import SectionDots from '@/components/SectionDots';
 
 export const metadata = { title: { absolute: 'OpsLifter — AI assistant for ServiceNow: IT, HR, Finance and more | CubeSimple' }, alternates: { canonical: '/' } };
 
@@ -40,7 +41,11 @@ export default function HomePage() {
       <Pricing />
       <Demo />
       <FAQ />
-      <StickyActions />
+      {/* right-edge rail: section dots (desktop) above the TRY / CONTACT buttons */}
+      <div className="side-rail">
+        <SectionDots />
+        <StickyActions />
+      </div>
     </>
   );
 }

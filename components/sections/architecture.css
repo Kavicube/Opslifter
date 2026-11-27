@@ -1,0 +1,176 @@
+/* Animated architecture diagram (components/sections/Architecture.jsx).
+   Every rule is scoped under #architecture and every class starts with "arc-", so nothing here can clash
+   with .tab / .btn / .card / .grid / .steps elsewhere on the site. Colours come from the :root tokens.
+   Layouts: ≥ 1024px four columns · 621–1023px two columns · ≤ 620px one column with a rail on the left.
+   Only transform and opacity animate. */
+
+#architecture .arc-card{position:relative;border:1px solid var(--border);border-radius:20px;padding:20px;
+  background:radial-gradient(circle at 1px 1px,var(--border) 1px,transparent 0) 0 0/22px 22px,var(--bg);box-shadow:var(--shadow)}
+#architecture .arc-card:fullscreen{overflow:auto;padding:28px;border-radius:0;background:radial-gradient(circle at 1px 1px,var(--border) 1px,transparent 0) 0 0/22px 22px,var(--bg)}
+#architecture .arc-card::backdrop{background:var(--bg)}
+
+/* ---------- controls ---------- */
+#architecture .arc-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#architecture .arc-tabs{display:flex;gap:4px;padding:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+#architecture .arc-tabs::-webkit-scrollbar{display:none}
+#architecture .arc-tab{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:transparent;font:600 14px var(--body);color:var(--muted);cursor:pointer;white-space:nowrap}
+#architecture .arc-tab:hover{color:var(--text)}
+#architecture .arc-tab .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--surface-3);color:var(--text);font:800 12px var(--head)}
+#architecture .arc-tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#architecture .arc-tab[aria-selected="true"] .n{background:var(--on-accent);color:var(--accent)}
+#architecture .arc-tab .l-short{display:none}
+#architecture .arc-transport{display:flex;gap:6px}
+#architecture .arc-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);color:var(--text);cursor:pointer}
+#architecture .arc-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent-text)}
+#architecture .arc-btn:disabled{opacity:.4;cursor:default}
+#architecture .arc-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#architecture .arc-btn.primary:hover:not(:disabled){background:var(--accent-hover);color:var(--on-accent)}
+
+/* ---------- caption ---------- */
+#architecture .arc-cap{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin:16px 0 8px;padding:12px 16px;min-height:66px;
+  background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:14px}
+#architecture .arc-cap.green{border-left-color:var(--success)}
+#architecture .arc-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:800 15px var(--head)}
+#architecture .arc-cap.green .arc-num{background:var(--success)}
+#architecture .arc-txt{display:flex;flex-direction:column;min-width:0}
+#architecture .arc-txt b{font-family:var(--head);font-size:15.5px;letter-spacing:-.02em;color:var(--text)}
+#architecture .arc-txt small{font-size:13.5px;color:var(--muted)}
+#architecture .arc-say{max-width:320px;margin:0;padding:8px 12px;border-radius:12px 12px 12px 3px;background:var(--text);color:var(--bg);font-size:13px;font-weight:600;line-height:1.4;animation:arcSay .35s ease-out both}
+@keyframes arcSay{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#architecture .arc-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--border)}
+#architecture .arc-prog i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+#architecture .arc-cap.green .arc-prog i{background:var(--success)}
+
+/* ---------- stage + columns ---------- */
+#architecture .arc-stage{position:relative;margin-top:16px}
+#architecture .arc-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+#architecture .arc-stack{display:flex;flex-direction:column;gap:20px;min-width:0}
+#architecture .arc-col{display:flex;flex-direction:column;gap:14px;min-width:0;padding:14px;border:1px dashed var(--border-strong);border-radius:14px;background:var(--surface);transition:opacity .35s}
+#architecture .arc-col.engine{background:var(--surface-3);border:1px solid var(--accent-line);box-shadow:var(--glow)}
+#architecture .arc-colh{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#architecture .arc-col.engine .arc-colh{color:var(--accent-text)}
+#architecture .arc-foot{margin:0;font-size:12.5px;font-style:italic;color:var(--muted)}
+#architecture .arc-stage.playing .arc-col.dim{opacity:.6}
+
+/* ---------- boxes ---------- */
+#architecture .arc-node{position:relative;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2);transition:opacity .35s,transform .35s}
+#architecture .arc-col.engine .arc-node{background:var(--surface)}
+#architecture .arc-col.engine .arc-node.lead{background:linear-gradient(135deg,var(--accent-soft),transparent 70%),var(--surface)}
+/* glow ring = pseudo-element, so only its opacity animates */
+#architecture .arc-node::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--accent);box-shadow:0 0 0 4px var(--accent-glow),0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .35s}
+#architecture .arc-node.green::after{border-color:var(--success);box-shadow:0 0 0 4px var(--success-bg),0 12px 30px rgba(0,0,0,.35)}
+#architecture .arc-stage.playing .arc-node{opacity:.5}
+#architecture .arc-stage.playing .arc-node.seen{opacity:.85}
+#architecture .arc-node.active{opacity:1!important;transform:translateY(-2px)}
+#architecture .arc-node.active::after{opacity:1}
+#architecture .arc-node h3{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--head);font-size:14px;letter-spacing:-.02em;color:var(--text)}
+#architecture .arc-node p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:none}
+#architecture .arc-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:7px;background:var(--surface-3);color:var(--accent-text)}
+#architecture .arc-ic.logo{background:var(--logo-tile)}
+#architecture .arc-ic img{width:14px;height:14px}
+#architecture .arc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#architecture .arc-chip{font-size:11.5px;font-weight:600;padding:3px 8px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface-3);color:var(--text)}
+#architecture .arc-chip.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#architecture .arc-badge{position:absolute;z-index:2;top:-10px;right:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--accent);color:var(--on-accent);font:800 11px/22px var(--head);text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#architecture .arc-node.approve .arc-badge{background:var(--success)}
+#architecture .arc-models{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#architecture .arc-models li{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--text)}
+#architecture .arc-tick{margin-left:auto;padding:2px 8px;border-radius:99px;background:var(--success-bg);color:var(--success);font-size:11px;font-weight:700;opacity:0;transition:opacity .3s}
+#architecture .arc-models li.sel .arc-tick{opacity:1}
+
+/* ---------- wires, particles, token ----------
+   Always-on wires + particles sit BEHIND the columns (they show in the gaps); the story trail and token sit on top. */
+#architecture .arc-base,#architecture .arc-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#architecture .arc-base{z-index:0}
+#architecture .arc-wires{z-index:3}
+#architecture .arc-bwire{fill:none;stroke:var(--border-strong);stroke-width:1.5;stroke-dasharray:3 5;stroke-linecap:round}
+#architecture .arc-bwire.ok{stroke:var(--success-line)}
+#architecture .arc-bwire.lit{stroke:var(--accent-line);stroke-width:2}
+#architecture .arc-bwire.rail{stroke-dasharray:none;stroke-width:2}
+#architecture .arc-bdot{fill:var(--surface);stroke:var(--border-strong);stroke-width:1.5}
+#architecture .arc-bdot.lit{fill:var(--accent);stroke:var(--accent)}
+#architecture .arc-wire{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+#architecture .arc-wire.green{stroke:var(--success)}
+#architecture .arc-wire.old{opacity:.28}
+#architecture .arc-wire.enter{animation:arcWire .45s ease-out both}
+@keyframes arcWire{from{opacity:0}to{opacity:1}}
+#architecture .arc-particles{position:absolute;inset:0;z-index:0;pointer-events:none}
+#architecture .arc-dot{position:absolute;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--info);box-shadow:0 0 8px var(--info-line);opacity:0;will-change:transform,opacity}
+#architecture .arc-dot.ok{background:var(--success);box-shadow:0 0 8px var(--success-line)}
+#architecture .arc-token{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
+  background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 5px var(--accent-glow),0 6px 16px rgba(0,0,0,.45);will-change:transform;transition:opacity .25s}
+#architecture .arc-token.green{background:var(--success);box-shadow:0 0 0 5px var(--success-bg),0 6px 16px rgba(0,0,0,.45)}
+#architecture .arc-token.off{opacity:0}
+
+/* ---------- guardrails, environment ---------- */
+#architecture .arc-guard{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#architecture .arc-guard li{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border:1px solid var(--success-line);border-radius:10px;background:var(--success-bg);color:var(--success);font-size:13px;font-weight:700;text-align:center;transition:transform .3s}
+#architecture .arc-guard li.hot{background:var(--success);border-color:var(--success);color:var(--on-accent);transform:translateY(-2px)}
+#architecture .arc-env{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+#architecture .arc-env strong{font-family:var(--head);font-size:14px;margin-right:6px;color:var(--text)}
+#architecture .arc-cloud{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 10px 3px 4px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:13px;font-weight:600;color:var(--text)}
+#architecture .arc-cloud > svg{margin-left:6px;color:var(--accent-text)}
+#architecture .arc-logo{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 5px;border-radius:5px;background:var(--logo-tile)}
+#architecture .arc-logo img{height:14px;width:auto}
+#architecture .arc-env small{flex-basis:100%;font-size:13px;color:var(--muted)}
+
+/* ---------- stages, outcomes, step list ---------- */
+#architecture .arc-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;margin-top:16px}
+#architecture .arc-stg{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+#architecture .arc-stg:hover{border-color:var(--border-strong)}
+#architecture .arc-stg .k{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--surface-3);font:800 12px var(--head);color:var(--text)}
+#architecture .arc-stg b{display:block;font-size:14px}
+#architecture .arc-stg small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+#architecture .arc-stg.on{border-color:var(--accent);background:var(--accent-soft)}
+#architecture .arc-stg.on .k{background:var(--accent);color:var(--on-accent)}
+#architecture .arc-stg.all{align-items:center;justify-content:center;padding:10px 18px;font-weight:700;font-size:13.5px}
+#architecture .arc-outs{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#architecture .arc-outs li{padding:9px;border:1px solid var(--border);border-radius:99px;background:var(--surface-2);color:var(--muted);font-size:13px;font-weight:700;text-align:center}
+#architecture .arc-outs li.on{border-color:var(--success-line);background:var(--success-bg);color:var(--success)}
+#architecture .arc-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+#architecture .arc-steps button{display:flex;align-items:flex-start;gap:8px;width:100%;min-height:44px;padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--muted);font:600 12.5px/1.4 var(--body);text-align:left;cursor:pointer}
+#architecture .arc-steps button:hover{border-color:var(--border-strong);color:var(--text)}
+#architecture .arc-steps .k{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--surface-3);color:var(--text);font-size:11px;font-weight:800}
+#architecture .arc-steps li.past button{color:var(--text)}
+#architecture .arc-steps li.past .k{background:var(--border-strong)}
+#architecture .arc-steps li.cur button{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+#architecture .arc-steps li.cur .k{background:var(--accent);color:var(--on-accent)}
+#architecture .arc-note{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* ---------- tablet: 2 columns (wires re-routed in JS) ---------- */
+@media (min-width:621px) and (max-width:1023px){
+  #architecture .arc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px}
+  #architecture .arc-guard{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #architecture .arc-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #architecture .arc-stg.all{grid-column:1/-1}
+}
+
+/* ---------- phone: one column + rail ---------- */
+@media (max-width:620px){
+  #architecture .arc-card{padding:14px;border-radius:16px}
+  #architecture .arc-ctrl{flex-direction:column;align-items:stretch}
+  #architecture .arc-tabs{align-self:stretch}
+  #architecture .arc-tab{flex:1 0 auto;justify-content:center;gap:6px;padding:0 8px}
+  #architecture .arc-tab .l-long{display:none}
+  #architecture .arc-tab .l-short{display:inline}
+  #architecture .arc-transport{justify-content:space-between}
+  #architecture .arc-cap{grid-template-columns:auto minmax(0,1fr);padding:12px}
+  #architecture .arc-say{grid-column:1/-1;max-width:none}
+  #architecture .arc-stage{padding-left:26px}
+  #architecture .arc-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  #architecture .arc-stack{gap:16px}
+  #architecture .arc-col{padding:12px}
+  #architecture .arc-badge{right:-4px}
+  #architecture .arc-token{width:26px;height:26px;margin:-13px 0 0 -13px}
+  #architecture .arc-guard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #architecture .arc-stages{grid-template-columns:minmax(0,1fr)}
+  #architecture .arc-outs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #architecture .arc-outs li{padding:8px 4px;font-size:12px}
+  #architecture .arc-steps{grid-template-columns:minmax(0,1fr)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #architecture .arc-token,#architecture .arc-particles{display:none}
+  #architecture .arc-node,#architecture .arc-node::after,#architecture .arc-col,#architecture .arc-guard li,#architecture .arc-tick{transition:none}
+  #architecture .arc-say,#architecture .arc-wire.enter{animation:none}
+}
