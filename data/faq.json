@@ -1,0 +1,42 @@
+[
+  [
+    "Does OpsLifter replace ServiceNow?",
+    "No. OpsLifter sits on top of your ServiceNow instance and works inside the Employee Service Center and service desk you already use. ServiceNow stays your system of record."
+  ],
+  [
+    "Can the AI change things on its own?",
+    "No. OpsLifter drafts every change and explains what it found and why. Nothing changes in ServiceNow until a person approves it, and every change can be undone."
+  ],
+  [
+    "Is our data secure?",
+    "OpsLifter runs in your environment (AWS, Azure, Google Cloud or on-prem). People sign in with your company SSO, each role sees only what it may, personal data is masked before any AI model sees it, and every chat, approval and change is logged."
+  ],
+  [
+    "Which AI model does OpsLifter use?",
+    "Your choice. OpsLifter is model-agnostic: it works with Google Gemini, Anthropic Claude, OpenAI GPT or a private model, and you can switch by configuration, not code. A Master Agent routes each request to a specialist agent."
+  ],
+  [
+    "Where do the AI's answers come from?",
+    "From your own data: resolved incidents, your approved SOP library and your service catalog. The AI does not guess from the open internet."
+  ],
+  [
+    "How long does it take to go live?",
+    "From kickoff to value in weeks. We map your ServiceNow and pain points, deploy OpsLifter in your environment and tune the ready-made agents to your workflows. Then a 4-week pilot on one service area shows the results before you scale across teams."
+  ],
+  [
+    "What does OpsLifter cost?",
+    "A one-time setup: $75K in your cloud or $95K on-prem, in USD. It includes 25 ready-made AI agents, ITSM and ITOM coverage, developer training and full code ownership. Add-ons such as extra modules, custom integrations and on-demand support are scoped and quoted separately. Every engagement starts with a 4-week pilot."
+  ],
+  [
+    "Does it work with Microsoft Teams, Slack, Jira or HR and Finance?",
+    "Yes, through add-ons. OpsLifter is built for ServiceNow ITSM and ITOM, inside the Employee Center and the service desk. Slack, Jira and other ITSM tools can be connected as a custom integration, and HR and Finance services can be added as extra modules. Microsoft Teams and mobile are next on the roadmap."
+  ],
+  [
+    "Can CubeSimple run OpsLifter for us?",
+    "Yes. CubeSimple is a ServiceNow partner and service provider, so we can run and improve OpsLifter for you through on-demand support. Or your own team runs it, with developer training and full code ownership."
+  ],
+  [
+    "Who uses OpsLifter?",
+    "Employees use it to get help, report issues, make requests and track tickets. Fulfillers use it to investigate, run SOPs and resolve tickets. Admins configure agents, users and settings."
+  ]
+]

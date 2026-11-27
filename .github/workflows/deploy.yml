@@ -1,0 +1,73 @@
+# Builds the site on every pull request, and deploys to GoDaddy (opslifter.com) when main changes.
+# Needs 3 repository secrets (Settings -> Secrets and variables -> Actions):
+#   FTP_SERVER    e.g. ftp.opslifter.com  (or the server name shown in cPanel -> FTP Accounts)
+#   FTP_USERNAME  the cPanel FTP account limited to public_html/opslifter.com
+#   FTP_PASSWORD  that FTP account's password
+name: Build and deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-opslifter
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # Files must be readable by the web server (a 700 .htaccess gives "403 Forbidden").
+      - name: Fix permissions
+        run: |
+          find out -type d -exec chmod 755 {} +
+          find out -type f -exec chmod 644 {} +
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out/
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out/
+
+      - name: Upload to GoDaddy over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/
+          # FTP account's home is public_html/opslifter.com, so upload to its root
+          server-dir: ./
+          # Never touch these on the server: demo videos, SSL renewal files, cgi-bin
+          exclude: |
+            **/.git*
+            **/.git*/**
+            media/*.mp4
+            .well-known/**
+            cgi-bin/**

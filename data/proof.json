@@ -1,0 +1,13 @@
+{
+  "_howTo": "Fill these in when you have REAL, approved content. Anything left empty stays hidden on the live website (in `npm run dev` a labelled placeholder shows instead; see lib/config.js). logos: up to 6, [{\"name\":\"Client\",\"src\":\"/brand/clients/client.svg\",\"width\":120,\"height\":28}] · quote: {\"text\":\"...\",\"name\":\"...\",\"role\":\"...\",\"company\":\"...\",\"photo\":\"/brand/people/name.jpg\",\"caseStudyUrl\":\"/case-studies/...\"} (photo and caseStudyUrl optional) · pilotMetrics: 3–4 tiles; put the real number in \"value\" (\"placeholder\" is only used for the dev preview) · partnerBadge: {\"src\":\"/brand/servicenow-partner.svg\",\"href\":\"https://...\",\"alt\":\"ServiceNow Partner\",\"width\":120,\"height\":36,\"label\":\"ServiceNow partner\"} (label = the text shown in the footer while there is no image) · servicenowLogo: {\"src\":\"/brand/servicenow.svg\",\"alt\":\"ServiceNow\"}",
+  "_TODO": "Waiting on real content: client logos, customer quote, ServiceNow partner badge image, ServiceNow logo. (Pilot metrics filled in 26 Nov 2026.)",
+  "logos": [],
+  "quote": null,
+  "pilotMetrics": [
+    { "icon": "ticket", "value": "48%", "placeholder": "XX%", "label": "tickets deflected by AI self-help" },
+    { "icon": "clock", "value": "30%", "placeholder": "XX%", "label": "faster mean time to resolve (MTTR)" },
+    { "icon": "headset", "value": "~500h", "placeholder": "XXh", "label": "service-desk hours saved per month" }
+  ],
+  "partnerBadge": { "label": "ServiceNow partner", "src": "", "href": "", "alt": "ServiceNow Partner", "width": 120, "height": 36 },
+  "servicenowLogo": null
+}

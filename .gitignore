@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+
+# Upload packages (made from out/, never committed)
+*.zip
+site-update/
+upload-parts/
+
+# Demo videos stay on the GoDaddy server (too big for Git); keep them locally in public/media/
+public/media/*.mp4
+
+# Secrets: never commit mail config or env files
+server/opslifter-mail-config.php
+.env*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

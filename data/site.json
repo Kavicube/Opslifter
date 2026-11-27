@@ -1,0 +1,20 @@
+{
+  "name": "OpsLifter",
+  "url": "https://opslifter.com",
+  "intro": "One AI assistant for employees and fulfillers, built on ServiceNow.",
+  "introStrong": "Every AI change is approved by a person.",
+  "contactEmail": "opslifter@cubesimple.com",
+  "company": "CubeSimple",
+  "companyUrl": "https://cubesimple.com",
+  "year": 2026,
+  "legalName": "CubeSimple, Inc.",
+  "description": "OpsLifter is an AI assistant for IT service management on ServiceNow. It takes an IT issue from the first message to resolved, for employees and fulfillers, with every AI change approved by a person.",
+  "trust": [
+    "Built on ServiceNow",
+    "AWS · Azure · GCP · on-prem",
+    "Every change human-approved",
+    "Any AI model"
+  ],
+  "linkedin": "https://www.linkedin.com/company/cubesimple/",
+  "liveFormUrl": "https://opslifter.com/demo-request.php"
+}

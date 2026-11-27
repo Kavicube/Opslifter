@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "end-to-end",
+    "title": "OpsLifter end-to-end demo",
+    "kicker": "End to end",
+    "description": "Follow one IT issue from \"it's broken\" to resolved. The employee describes it to the AI, the fulfiller runs an AI-picked SOP, and every change is approved before it reaches ServiceNow.",
+    "duration": "2:57",
+    "featured": true,
+    "poster": "/thumbs/end-to-end.jpg",
+    "thumb": "/thumbs/end-to-end-960.jpg",
+    "provider": "file",
+    "src": "/media/opslifter-end-to-end.mp4",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Intro"
+      },
+      {
+        "t": 15,
+        "label": "Today: too many hand-offs"
+      },
+      {
+        "t": 31,
+        "label": "One assistant on ServiceNow"
+      },
+      {
+        "t": 55,
+        "label": "Employee asks, AI self-help"
+      },
+      {
+        "t": 77,
+        "label": "AI ticket, no duplicates"
+      },
+      {
+        "t": 104,
+        "label": "Fulfiller: AI ranks the SOPs"
+      },
+      {
+        "t": 121,
+        "label": "AI runs the SOP"
+      },
+      {
+        "t": 135,
+        "label": "Approve and resolve"
+      },
+      {
+        "t": 151,
+        "label": "The loop closes"
+      }
+    ],
+    "short": "End to end",
+    "sub": "Employee and fulfiller",
+    "seconds": 177.5
+  },
+  {
+    "slug": "end-user",
+    "title": "OpsLifter for employees",
+    "kicker": "Employee Service Center",
+    "description": "Get IT help from AI in plain words, right inside the Employee Service Center. AI self-help first, AI-prefilled tickets when needed, catalog requests filled in for you, and every ticket tracked in one place.",
+    "duration": "1:24",
+    "poster": "/thumbs/end-user.jpg",
+    "thumb": "/thumbs/end-user-960.jpg",
+    "provider": "file",
+    "src": "/media/opslifter-end-user.mp4",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Intro"
+      },
+      {
+        "t": 10,
+        "label": "Open the assistant"
+      },
+      {
+        "t": 18,
+        "label": "AI self-help first"
+      },
+      {
+        "t": 35,
+        "label": "Report an issue, no duplicates"
+      },
+      {
+        "t": 53,
+        "label": "Request something"
+      },
+      {
+        "t": 66,
+        "label": "Track your tickets"
+      }
+    ],
+    "short": "Employees",
+    "sub": "Service Center",
+    "seconds": 84.2
+  },
+  {
+    "slug": "fulfiller",
+    "title": "OpsLifter for fulfillers",
+    "kicker": "Service desk",
+    "description": "From your queue to a resolved ticket. OpsLifter's AI investigates, ranks the best approved SOP, runs it step by step and waits for your approval before anything changes in ServiceNow.",
+    "duration": "1:40",
+    "poster": "/thumbs/fulfiller.jpg",
+    "thumb": "/thumbs/fulfiller-960.jpg",
+    "provider": "file",
+    "src": "/media/opslifter-fulfiller.mp4",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Intro"
+      },
+      {
+        "t": 13,
+        "label": "Your queue"
+      },
+      {
+        "t": 28,
+        "label": "AI investigates"
+      },
+      {
+        "t": 36,
+        "label": "Choose a ranked SOP"
+      },
+      {
+        "t": 51,
+        "label": "AI runs it step by step"
+      },
+      {
+        "t": 70,
+        "label": "Approve the change"
+      },
+      {
+        "t": 80,
+        "label": "Resolved, with undo"
+      },
+      {
+        "t": 92,
+        "label": "Counted on the dashboard"
+      }
+    ],
+    "short": "Fulfillers",
+    "seconds": 100.3
+  }
+]

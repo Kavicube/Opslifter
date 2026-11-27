@@ -1,0 +1,43 @@
+{
+  "_howTo": "Edit prices, included items and add-ons here. 'plans' are the one-time setup options; 'includes' is shown on every plan; 'addons' fill the third card. 'plan' is the ?plan= value sent to /contact/ (allowed: cloud, onprem, addons, pilot). 'featured' + 'badge' highlight one card. 'pilot.price' shows in the pilot strip once set.",
+  "_TODO": "pilot.price: add the real pilot price (e.g. \"$X fixed fee\"). Hidden while empty.",
+  "pilot": { "price": "" },
+  "note": "Prices in USD for a one-time setup. Add-ons are scoped and quoted separately.",
+  "plans": [
+    {
+      "name": "Cloud",
+      "plan": "cloud",
+      "featured": true,
+      "badge": "Most common",
+      "tag": "One-time setup",
+      "summary": "OpsLifter deployed in your cloud: AWS, Azure or GCP.",
+      "price": "$75K",
+      "per": "one-time setup"
+    },
+    {
+      "name": "On-prem",
+      "plan": "onprem",
+      "tag": "One-time setup",
+      "summary": "OpsLifter deployed in your own data centre.",
+      "price": "$95K",
+      "per": "one-time setup"
+    }
+  ],
+  "includes": [
+    "25 ready-made AI agents",
+    "ITSM and ITOM coverage",
+    "Developer training",
+    "Full code ownership"
+  ],
+  "addons": {
+    "name": "Add-ons",
+    "plan": "addons",
+    "tag": "As you grow",
+    "summary": "Extend OpsLifter beyond IT and beyond ServiceNow.",
+    "items": [
+      "Additional modules, e.g. HR and Finance services",
+      "Custom integrations, e.g. Slack, Jira and other ITSM tools",
+      "On-demand support"
+    ]
+  }
+}

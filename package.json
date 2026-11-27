@@ -1,0 +1,19 @@
+{
+  "name": "opslifter-website-react",
+  "version": "1.0.0",
+  "private": true,
+  "description": "opslifter.com — OpsLifter site built with Next.js (React), exported as a static site",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "durations": "node scripts/video-durations.mjs",
+    "prebuild": "node scripts/video-durations.mjs",
+    "build": "next build",
+    "preview": "npx serve@latest out -l 3000"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "engines": { "node": ">=20.9" }
+}
