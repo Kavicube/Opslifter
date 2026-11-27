@@ -1,6 +1,6 @@
 // Platform Owner persona (review section 17): the third persona, who runs OpsLifter and picks the LLM.
 // Copy from OpsLifter_Competitors_and_UX_Review (Nov 2026). The review's "not used to train models" line
-// is left out until each provider's terms are confirmed (tracker item #27).
+// is based on each provider's published business/API terms (checked 27 Nov 2026, tracker item #27).
 import SectionHead from '../SectionHead';
 import { Icon } from '../Icons';
 
@@ -18,7 +18,7 @@ const MODELS = [
 const CARDS = [
   ['route', 'Pick per use case', 'Use one model for self-help, another for ticket drafting or SOP runs.'],
   ['key', 'Bring your own key', 'Plug in the AI contract you already have.'],
-  ['cloud', 'Data rules stay yours', 'Choose the cloud, region and tenant your model runs in.'],
+  ['cloud', 'Data rules stay yours', 'Choose the cloud, region and tenant. The business APIs of Google, Anthropic and OpenAI don’t train on your data by default.'],
   ['shield', 'Same guardrails', 'Whatever model you pick, every change is approved, logged and undoable.'],
 ];
 const DOES = ['Pick the LLM', 'Set approval rules by role', 'Curate the SOP library', 'Turn departments on', 'Connect Teams / Slack', 'See results: resolved by AI, time saved', 'Audit and undo log'];

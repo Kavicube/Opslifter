@@ -7,7 +7,7 @@
 //   PilotMetrics   proof.pilotMetrics   [{ icon, value, label }]            3–4 real pilot results
 import { proof } from '@/lib/content';
 import { SHOW_PLACEHOLDERS } from '@/lib/config';
-import { ArrowIcon } from './Icons';
+import { ArrowIcon, Icon } from './Icons';
 
 /* ---------- ServiceNow Partner / Store badge (hero trust row + footer) ---------- */
 export function PartnerBadge({ where }) {
@@ -42,12 +42,25 @@ export function CustomerQuote() {
   // TODO(content): an approved customer quote → proof.quote.
   // No placeholder card (removed on request): hidden until a real quote is added.
   const d = proof.quote?.text ? proof.quote : null;
-  if (!d) return null;
+  // Until a real quote exists, show the pilot snapshot: real pilot numbers in our own words, no invented speaker.
+  if (!d) {
+    const s = proof.pilotSnapshot;
+    if (!s?.text) return null;
+    return (
+      <div className="quote snapshot">
+        <span className="q-av snap-ic" aria-hidden="true"><Icon name="chart" size={22} /></span>
+        <div>
+          <p className="snap-k">{s.title}</p>
+          <p className="snap-t">{s.text}</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <figure className="quote">
       {d.photo
         ? <img className="q-av" src={d.photo} alt="" width="48" height="48" loading="lazy" />
-        : <span className="q-av" aria-hidden="true" />}
+        : <span className="q-av snap-ic" aria-hidden="true"><Icon name="chat" size={22} /></span>}
       <div>
         <blockquote>“{d.text}”</blockquote>
         <figcaption>{[d.name, d.role || d.title, d.company].filter(Boolean).join(' · ')}</figcaption>
@@ -73,6 +86,7 @@ export function PilotMetrics() {
           </li>
         ))}
       </ul>
+      {real.length > 0 && proof.pilotNote && <p className="pilot-note">{proof.pilotNote}</p>}
     </div>
   );
 }

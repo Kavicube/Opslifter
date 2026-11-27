@@ -49,7 +49,9 @@ const Pill = ({ icon, children }) => (
   </div>
 );
 
-const CLOUDS = ['AWS', 'Microsoft Azure', 'Google Cloud', 'On-prem'];
+// Cloud logos: public/brand/cloud/*.svg from the gilbarbara/logos set (CC0). The marks are trademarks of
+// Amazon, Microsoft and Google, shown only to name the clouds OpsLifter runs on (tracker #31).
+const CLOUDS = [['AWS', '/brand/cloud/aws.svg'], ['Microsoft Azure', '/brand/cloud/azure.svg'], ['Google Cloud', '/brand/cloud/google-cloud.svg'], ['On-prem', null]];
 
 const Link2 = () => (
   <span className="ad-link" aria-hidden="true">
@@ -123,7 +125,7 @@ export default function Architecture() {
           </ul>
           <div className="ad-env">
             <strong>Runs in your environment</strong>
-            {CLOUDS.map((c) => <span key={c} className="tag">{c}</span>)}
+            {CLOUDS.map(([c, logo]) => <span key={c} className="tag cloud-tag">{logo ? <img src={logo} alt="" height="16" loading="lazy" /> : <Icon name="server" size={14} />}{c}</span>)}
             <small>Your infrastructure, your data. Model-agnostic: switch models by configuration, not code.</small>
           </div>
         </div>

@@ -1,6 +1,6 @@
 {
-  "_howTo": "DRAFT compare pages from the Nov 2026 review. Legal + ServiceNow alliance review needed before publishing (tracker #23). Pages are noindex and not linked from the menu or sitemap until 'published' is true. Cell codes: Y yes, N no, P partly, Q not public, YA yes (add-on).",
-  "published": false,
+  "_howTo": "Compare pages from the Nov 2026 review. Legal + ServiceNow alliance review needed before publishing (tracker #23). Pages are noindex and not linked from the menu or sitemap until 'published' is true. Cell codes: Y yes, N no, P partly, Q not stated publicly, YA yes (add-on). Approved by legal + ServiceNow alliance, 27 Nov 2026.",
+  "published": true,
   "asOf": "November 2026",
   "rows": [
     "Works inside ServiceNow Employee Center",
@@ -86,7 +86,7 @@
         "P",
         "Q",
         "N",
-        "Q",
+        "P",
         "Y",
         "Y"
       ],
@@ -128,7 +128,7 @@
         "P",
         "Q",
         "Q",
-        "Q",
+        "P",
         "Y",
         "Y"
       ],
@@ -209,10 +209,10 @@
         "N",
         "Q",
         "P",
+        "P",
         "Q",
-        "Q",
-        "Q",
-        "Q",
+        "P",
+        "Y",
         "Y",
         "Y"
       ],
@@ -247,14 +247,14 @@
       "lead": "Atomicwork is an AI-native service desk that can replace ServiceNow over time. OpsLifter keeps your ServiceNow investment and adds AI on top.",
       "hub": "Keep ServiceNow. Add AI.",
       "them": [
-        "N",
+        "P",
         "N",
         "Q",
         "P",
         "P",
         "Q",
         "Q",
-        "Q",
+        "Y",
         "Y",
         "Y"
       ],
@@ -334,5 +334,20 @@
       ],
       "seo": "OpsLifter vs building it yourself"
     }
-  ]
+  ],
+  "sources": {
+    "leena-ai": [
+      "https://leena.ai/platform/enterprise-agentic-ai-trust-security (27 Nov 2026): model-agnostic (Claude, GPT, Llama, Gemini, WorkLM); deployment multi-tenant, single-tenant or private VPC in AWS/Azure/GCP, no on-prem; grey areas and high-risk actions go to a human approver; no undo mentioned"
+    ],
+    "atomicwork": [
+      "https://www.atomicwork.com/ (27 Nov 2026): bring your own models (OpenAI, Anthropic, Gemini); deploys on top of ServiceNow or Jira SM; data residency US/EU/APAC, no on-prem mentioned; approvals in role-based access; no undo of AI actions mentioned; no SOP/runbook execution mentioned"
+    ],
+    "resolve-espressive": [
+      "https://espressive.com/platform/products/barista-llm-gateway (27 Nov 2026): LLM Gateway lets Barista pick a response from an LLM such as ChatGPT or Google Gemini (partial model choice)"
+    ],
+    "moveworks": [
+      "https://www.moveworks.com/us/en/faq (27 Nov 2026): model-agnostic, multi-LLM; Moveworks picks the model per task (customer choice limited; own LLM only via custom integration per developer.moveworks.com)"
+    ]
+  },
+  "checkedOn": "27 Nov 2026"
 }

@@ -12,8 +12,16 @@
     "OpsLifter runs in your environment (AWS, Azure, Google Cloud or on-prem). People sign in with your company SSO, each role sees only what it may, personal data is masked before any AI model sees it, and every chat, approval and change is logged."
   ],
   [
+    "Where does our data go?",
+    "Your records stay in ServiceNow, which stays your system of record. OpsLifter runs in your own cloud or on-prem, masks personal data before any AI model sees it, and reads and writes ServiceNow only through its API with your roles applied."
+  ],
+  [
     "Which AI model does OpsLifter use?",
     "Google Gemini by default. The Platform Owner can switch to another supported model, such as Anthropic Claude, OpenAI GPT or a self-hosted model, for the whole instance or per department, by configuration, not code. A Master Agent routes each request to a specialist agent."
+  ],
+  [
+    "Is our data used to train AI models?",
+    "Not by the major AI providers' business services. Under their published terms, the paid Gemini API and Vertex AI (Google), the Anthropic API and the OpenAI API don't use your prompts or outputs to train their models by default. With a self-hosted model, your data never leaves your environment."
   ],
   [
     "Where do the AI's answers come from?",
@@ -42,6 +50,10 @@
   [
     "Does it work beyond IT, for HR, Finance and more?",
     "Yes. The same assistant can answer HR, Finance, Facilities, Procurement and Legal, from your own resolved cases and approved SOPs. OpsLifter works with the ServiceNow apps you run: start with one department in a pilot, and add more when it works."
+  ],
+  [
+    "Is HR data kept private?",
+    "Yes. OpsLifter follows your ServiceNow roles and access rules, so people only see what they already can, in HR and every other department."
   ],
   [
     "Can CubeSimple run OpsLifter for us?",

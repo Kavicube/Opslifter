@@ -7,7 +7,7 @@ import compare from '@/data/compare.json';
 
 const CELL = {
   Y: ['cmp-yes', '✓ Yes'], N: ['cmp-no', '✗ No'], P: ['cmp-part', 'Partly'],
-  Q: ['cmp-q', '? Not public'], YA: ['cmp-yes', '✓ Yes (add-on)'],
+  Q: ['cmp-q', 'Not stated publicly'], YA: ['cmp-yes', '✓ Yes (add-on)'],
 };
 const Cell = ({ v }) => { const [c, t] = CELL[v] || ['', v]; return <td className={c}>{t}</td>; };
 

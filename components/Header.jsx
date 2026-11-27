@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { site } from '@/lib/content';
+import compare from '@/data/compare.json';
 import { MenuIcon, PlayIcon } from './Icons';
 import Logo from './Logo';
 
@@ -14,6 +15,7 @@ const NAV = [
   ['Departments', '/#departments', 'departments'],
   ['Architecture', '/#architecture', 'architecture'],
   ['Pricing', '/#pricing', 'pricing'],
+  ...(compare.published ? [['Compare', '/compare/', null]] : []),
   ['Security', '/security/', null],
   // Desktop uses the "3-min demo" button only (tracker #29); this link shows in the phone menu.
   ['Demos', '/#demo', 'demo', 'only-sm'],

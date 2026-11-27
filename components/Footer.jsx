@@ -7,9 +7,10 @@ import FooterCta from './FooterCta';
 import Logo from './Logo';
 import { PartnerBadge } from './Proof';
 import { CookieSettingsLink } from './CookieConsent';
+import compare from '@/data/compare.json';
 
 const PRODUCT = [['How it works', '/#how-it-works'], ['Use cases', '/use-cases/'], ['Teams + Slack', '/#teams-slack'], ['Departments', '/#departments'], ['Platform Owner', '/#platform-owner'], ['Architecture', '/#architecture'], ['How we deliver', '/#delivery'], ['Pricing', '/#pricing']];
-const RESOURCES = [['All demos', '/videos/'], ...videos.map((v) => [`${v.short} demo`, watchUrl(v)]), ['Security', '/security/'], ['FAQ', '/#faq']];
+const RESOURCES = [['All demos', '/videos/'], ...videos.map((v) => [`${v.short} demo`, watchUrl(v)]), ['Security', '/security/'], ...(compare.published ? [['Compare', '/compare/']] : []), ['FAQ', '/#faq']];
 // TODO(page): no /cookies/ page exists yet. When one is added (app/cookies/page.jsx), add ['Cookies', '/cookies/'] here.
 const legalLinks = [['Privacy', '/privacy/'], ['Terms', '/terms/']];
 

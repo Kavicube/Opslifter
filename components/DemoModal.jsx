@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import DemoForm, { PLANS, planFromUrl } from './DemoForm';
 import BookingFlow from './BookingFlow';
-import { hasBooking } from '@/lib/booking';
+import { hasBooking, canEmbed } from '@/lib/booking';
 
 export default function DemoModal() {
   const ref = useRef(null);
@@ -33,7 +33,7 @@ export default function DemoModal() {
   const contact = source.startsWith('Contact');
   const booking = hasBooking() && !contact;
   return (
-    <dialog ref={ref} className={`demo-dialog${booking ? ' wide' : ''}`} aria-labelledby="demo-title" onClick={(e) => { if (e.target === ref.current) close(); }}>
+    <dialog ref={ref} className={`demo-dialog${booking && canEmbed() ? ' wide' : ''}`} aria-labelledby="demo-title" onClick={(e) => { if (e.target === ref.current) close(); }}>
       <div className="demo-box">
         <button type="button" className="demo-x" aria-label="Close" onClick={close}>×</button>
         <p className="eyebrow">{contact ? 'Contact us' : 'Book a demo'}</p>
