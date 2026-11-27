@@ -5,16 +5,20 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { site } from '@/lib/content';
+import compare from '@/data/compare.json';
 import { MenuIcon, PlayIcon } from './Icons';
 import Logo from './Logo';
 
 const NAV = [
   ['How it works', '/#how-it-works', 'how-it-works'],
   ['Use cases', '/#use-cases', 'use-cases'],
+  ['Departments', '/#departments', 'departments'],
   ['Architecture', '/#architecture', 'architecture'],
   ['Pricing', '/#pricing', 'pricing'],
-  ['Demos', '/#demo', 'demo'],
+  ...(compare.published ? [['Compare', '/compare/', null]] : []),
   ['Security', '/security/', null],
+  // Desktop uses the "3-min demo" button only (tracker #29); this link shows in the phone menu.
+  ['Demos', '/#demo', 'demo', 'only-sm'],
 ];
 
 export default function Header() {
@@ -77,10 +81,10 @@ export default function Header() {
           <Logo fetchPriority="high" />
         </Link>
         <nav className={`nav${open ? ' open' : ''}`} id="site-nav" aria-label="Main">
-          {NAV.map(([label, href, id]) => {
+          {NAV.map(([label, href, id, cls]) => {
             const current = id ? active === id : pathname.startsWith(href);
             return (
-              <Link key={href} href={href} onClick={() => setOpen(false)}
+              <Link key={href} href={href} className={cls} onClick={() => setOpen(false)}
                 aria-current={current ? (id ? 'location' : 'page') : undefined}>
                 {label}
               </Link>

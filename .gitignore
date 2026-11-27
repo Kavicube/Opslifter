@@ -21,3 +21,7 @@ server/opslifter-mail-config.php
 Thumbs.db
 .vscode/
 *.log
+
+# Local exports from Claude sessions
+Claude outputs/
+*.tgz

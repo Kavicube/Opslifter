@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { LinkIcon } from './Icons';
 
-export default function CopyLinkButton({ url, label = 'Copy link', className = 'btn btn-line btn-sm', iconOnly = false }) {
+export default function CopyLinkButton({ url, label = 'Copy link', className = 'btn btn-line btn-sm', iconOnly = false, doneLabel = 'Link copied' }) {
   const [status, setStatus] = useState(label);
 
   async function copy(e) {
@@ -19,14 +19,14 @@ export default function CopyLinkButton({ url, label = 'Copy link', className = '
       try { ok = document.execCommand('copy'); } catch {}
       t.remove();
     }
-    setStatus(ok ? 'Link copied' : 'Copy failed');
+    setStatus(ok ? doneLabel : 'Copy failed');
     setTimeout(() => setStatus(label), 2200);
   }
 
   if (iconOnly) {
     return (
       <button type="button" className="icon-btn" onClick={copy} aria-label={status} title={status}>
-        <LinkIcon size={16} /><span className="sr-only" aria-live="polite">{status !== label ? status : ''}</span>
+        <LinkIcon size={16} /><span className="copy-tip" aria-live="polite">{status !== label ? status : ''}</span>
       </button>
     );
   }

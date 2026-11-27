@@ -13,9 +13,12 @@ import Pricing from '@/components/sections/Pricing';
 import Demo from '@/components/sections/Demo';
 import FAQ from '@/components/sections/FAQ';
 import Team from '@/components/sections/Team';
+import TeamsSlack from '@/components/sections/TeamsSlack';
+import Departments from '@/components/sections/Departments';
+import PlatformOwner from '@/components/sections/PlatformOwner';
 import StickyActions from '@/components/StickyActions';
 
-export const metadata = { title: { absolute: 'OpsLifter — AI assistant for ServiceNow ITSM | CubeSimple' }, alternates: { canonical: '/' } };
+export const metadata = { title: { absolute: 'OpsLifter — AI assistant for ServiceNow: IT, HR, Finance and more | CubeSimple' }, alternates: { canonical: '/' } };
 
 export default function HomePage() {
   return (
@@ -25,7 +28,10 @@ export default function HomePage() {
       <Overview />
       <Challenge />
       <WhoWeServe />
+      <PlatformOwner />
       <UseCases />
+      <TeamsSlack />
+      <Departments />
       <Benefits />
       <Architecture />
       <WhyOpsLifter />

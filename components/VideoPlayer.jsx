@@ -108,7 +108,7 @@ export default function VideoPlayer({ video, autoPlay = false, chapters = false,
           ))}
         </ol>
         <div className="share-ch">
-          <CopyLinkButton url={absoluteUrl(watchUrl(video, list[cur].t || undefined))} label="Share this chapter" className="link-btn" />
+          <CopyLinkButton url={absoluteUrl(watchUrl(video, list[cur].t || undefined))} label="Copy link to this chapter" doneLabel="Copied!" iconOnly />
         </div>
       </div>
     </div>

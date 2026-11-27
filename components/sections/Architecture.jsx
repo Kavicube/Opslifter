@@ -8,7 +8,7 @@ import { proof } from '@/lib/content';
 const USERS = [
   ['user', 'Employees', 'Employee portal: get help, raise and track tickets'],
   ['headset', 'Fulfillers', 'Agent workspace: investigate, run SOPs, resolve'],
-  ['cog', 'Admins', 'Configure agents, users, settings'],
+  ['cog', 'Platform Owners', 'Pick the model, set approval rules, curate SOPs'],
 ];
 
 const PLATFORM = [
@@ -37,7 +37,7 @@ const SYSTEMS = [
   [sn('ticket'), 'ServiceNow ITSM'],
   [sn('cog'), 'ServiceNow ITOM'],
   [{ logo: '/brand/jira.svg' }, 'Jira and other ITSM tools (custom integration)'],
-  ['briefcase', 'HR and Finance services (add-on modules)'],
+  ['briefcase', 'HR, Finance, Facilities, Procurement, Legal'],
 ];
 
 // Small icon + label row, same icon tile as the boxes in the other columns.
@@ -49,7 +49,9 @@ const Pill = ({ icon, children }) => (
   </div>
 );
 
-const CLOUDS = ['AWS', 'Microsoft Azure', 'Google Cloud', 'On-prem'];
+// Cloud logos: public/brand/cloud/*.svg from the gilbarbara/logos set (CC0). The marks are trademarks of
+// Amazon, Microsoft and Google, shown only to name the clouds OpsLifter runs on (tracker #31).
+const CLOUDS = [['AWS', '/brand/cloud/aws.svg'], ['Microsoft Azure', '/brand/cloud/azure.svg'], ['Google Cloud', '/brand/cloud/google-cloud.svg'], ['On-prem', null]];
 
 const Link2 = () => (
   <span className="ad-link" aria-hidden="true">
@@ -74,7 +76,7 @@ export default function Architecture() {
           <div className="ad-col">
             <p className="ad-k">Users &amp; channels</p>
             {USERS.map(([i, h, t]) => <Box key={h} icon={i} h={h} t={t} />)}
-            <p className="ad-note">ServiceNow portal and service desk today; Microsoft Teams and mobile next; Slack as a custom integration</p>
+            <p className="ad-note">ServiceNow portal and service desk · Microsoft Teams · Slack</p>
           </div>
 
           <Link2 />
@@ -104,7 +106,7 @@ export default function Architecture() {
 
           <div className="ad-col ad-right">
             <div className="ad-group">
-              <p className="ad-k">AI models · switchable</p>
+              <p className="ad-k">Your choice of LLM · Gemini default</p>
               {MODELS.map(([i, m]) => <Pill key={m} icon={i}>{m}</Pill>)}
             </div>
             <div className="ad-group">
@@ -123,7 +125,7 @@ export default function Architecture() {
           </ul>
           <div className="ad-env">
             <strong>Runs in your environment</strong>
-            {CLOUDS.map((c) => <span key={c} className="tag">{c}</span>)}
+            {CLOUDS.map(([c, logo]) => <span key={c} className="tag cloud-tag">{logo ? <img src={logo} alt="" height="16" loading="lazy" /> : <Icon name="server" size={14} />}{c}</span>)}
             <small>Your infrastructure, your data. Model-agnostic: switch models by configuration, not code.</small>
           </div>
         </div>

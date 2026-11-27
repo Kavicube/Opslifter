@@ -31,6 +31,11 @@ export default function Overview() {
           <strong>Your ServiceNow</strong>
           <ul className="dots">{['Incidents & requests', 'Resolved-incident history', 'SOP library', 'Service catalog'].map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
+        <div className="how-lane">
+          <span className="ic"><Icon name="cog" size={18} /></span>
+          <p className="kicker">Platform Owner · Run it</p>
+          <span>Pick the model, set approval rules, curate SOPs, watch results.</span>
+        </div>
       </div>
     </section>
   );

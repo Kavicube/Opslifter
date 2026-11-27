@@ -1,0 +1,353 @@
+{
+  "_howTo": "Compare pages from the Nov 2026 review. Legal + ServiceNow alliance review needed before publishing (tracker #23). Pages are noindex and not linked from the menu or sitemap until 'published' is true. Cell codes: Y yes, N no, P partly, Q not stated publicly, YA yes (add-on). Approved by legal + ServiceNow alliance, 27 Nov 2026.",
+  "published": true,
+  "asOf": "November 2026",
+  "rows": [
+    "Works inside ServiceNow Employee Center",
+    "Native ServiceNow scoped app",
+    "Picks + ranks the right SOP / runbook, with reason",
+    "Runs SOP step by step, waits for a person",
+    "Every AI change approved by a person",
+    "Undo for every AI change",
+    "On-premises hosting option",
+    "Choice of AI model (LLM)",
+    "Microsoft Teams / Slack",
+    "Beyond IT (HR, Finance)"
+  ],
+  "opslifter": [
+    "Y",
+    "Y",
+    "Y",
+    "Y",
+    "Y",
+    "Y",
+    "Y",
+    "Y",
+    "YA",
+    "YA"
+  ],
+  "opslifterPrice": "One-time setup ($75K cloud · $95K on-prem); you own the code",
+  "pages": [
+    {
+      "slug": "servicenow-now-assist",
+      "name": "ServiceNow Now Assist",
+      "card": "OpsLifter + Now Assist",
+      "title": "Now Assist, extended.",
+      "accent": "Your cloud. Your model. Your code.",
+      "lead": "OpsLifter runs on top of the ServiceNow you already own. Use it alongside Now Assist, or start with it if Pro/Prime isn’t in your plan yet.",
+      "hub": "Now Assist, extended. Your cloud. Your model. Your code.",
+      "them": [
+        "Y",
+        "Y",
+        "P",
+        "P",
+        "P",
+        "Q",
+        "Q",
+        "Y",
+        "Y",
+        "Y"
+      ],
+      "price": "Bundled in ServiceNow ITSM Pro / Prime SKUs",
+      "owner": "ServiceNow",
+      "why": [
+        [
+          "Works with ServiceNow, not against it",
+          "A scoped app inside your Employee Center and service desk. ServiceNow stays your system of record."
+        ],
+        [
+          "Run it where you want",
+          "AWS, Azure, GCP or on-prem. Pick Gemini, Claude, GPT or a private model."
+        ],
+        [
+          "One-time setup, yours to keep",
+          "No per-user AI meter. Full code ownership and developer training."
+        ],
+        [
+          "Approve every change, undo any",
+          "Each AI change waits for a person, is logged, and can be rolled back."
+        ]
+      ],
+      "seo": "OpsLifter + Now Assist"
+    },
+    {
+      "slug": "moveworks",
+      "name": "Moveworks",
+      "card": "OpsLifter vs Moveworks",
+      "title": "AI inside ServiceNow,",
+      "accent": "not beside it.",
+      "lead": "Moveworks is an assistant across all your apps. OpsLifter goes deep on ServiceNow: employee self-help, AI tickets and SOP runs for fulfillers, with a person approving every change.",
+      "hub": "AI inside ServiceNow, not beside it.",
+      "them": [
+        "P",
+        "N",
+        "Q",
+        "P",
+        "P",
+        "Q",
+        "N",
+        "P",
+        "Y",
+        "Y"
+      ],
+      "price": "Per employee, by quote",
+      "owner": "ServiceNow (since Dec 2025)",
+      "why": [
+        [
+          "Native, not bolted on",
+          "Lives in Employee Center and the agent workspace your teams already use."
+        ],
+        [
+          "Helps the fulfiller too",
+          "Investigates the ticket, ranks the right SOP and runs it step by step."
+        ],
+        [
+          "Approval + undo on every change",
+          "Nothing changes in ServiceNow without an OK, and any change can be rolled back."
+        ],
+        [
+          "Own it, don’t rent it",
+          "One-time setup instead of per-employee pricing."
+        ]
+      ],
+      "seo": "OpsLifter vs Moveworks"
+    },
+    {
+      "slug": "resolve-espressive",
+      "name": "Resolve (Espressive Barista)",
+      "card": "OpsLifter vs Resolve",
+      "title": "Inside your Employee Center,",
+      "accent": "not in front of it.",
+      "lead": "Barista sits in front of ServiceNow to deflect tickets. OpsLifter works inside it, from the first message to a resolved, approved change.",
+      "hub": "Inside your Employee Center, not in front of it.",
+      "them": [
+        "P",
+        "N",
+        "Y",
+        "Y",
+        "P",
+        "Q",
+        "Q",
+        "P",
+        "Y",
+        "Y"
+      ],
+      "price": "Per employee + platform, by quote",
+      "owner": "Resolve (bought Espressive, Sep 2025)",
+      "why": [
+        [
+          "No extra front door",
+          "Employees stay in the ServiceNow portal they know. No second app to roll out."
+        ],
+        [
+          "Learns your fixes",
+          "Answers come from your resolved incidents and approved SOPs."
+        ],
+        [
+          "Human-approved AI",
+          "Every change drafted by AI, approved by a person, with undo."
+        ],
+        [
+          "Value in weeks",
+          "Ready-made agents, 4-week pilot, then scale."
+        ]
+      ],
+      "seo": "OpsLifter vs Resolve"
+    },
+    {
+      "slug": "aisera",
+      "name": "Aisera",
+      "card": "OpsLifter vs Aisera",
+      "title": "Focused on ServiceNow.",
+      "accent": "Independent. Yours to own.",
+      "lead": "Aisera is now part of Automation Anywhere’s platform. OpsLifter is built for one job: AI on the ServiceNow you already run.",
+      "hub": "Focused on ServiceNow. Independent. Yours to own.",
+      "them": [
+        "P",
+        "N",
+        "P",
+        "P",
+        "P",
+        "Q",
+        "Q",
+        "Y",
+        "Y",
+        "Y"
+      ],
+      "price": "By quote",
+      "owner": "Automation Anywhere (since Nov 2025)",
+      "why": [
+        [
+          "One platform, done deeply",
+          "ITSM and ITOM on ServiceNow, not a broad automation suite."
+        ],
+        [
+          "Native scoped app",
+          "Inside ServiceNow, with your roles, data and audit trail."
+        ],
+        [
+          "On-prem ready",
+          "Run in your data centre if your data can’t leave."
+        ],
+        [
+          "Telecom know-how",
+          "Built by a team that runs high-volume telecom service desks."
+        ]
+      ],
+      "seo": "OpsLifter vs Aisera"
+    },
+    {
+      "slug": "leena-ai",
+      "name": "Leena AI",
+      "card": "OpsLifter vs Leena AI",
+      "title": "ServiceNow-native.",
+      "accent": "One-time setup. On-prem ready.",
+      "lead": "Leena AI layers AI colleagues over HR, IT and Finance tools. OpsLifter is a native ServiceNow app with fulfiller SOP runs and approval on every change.",
+      "hub": "ServiceNow-native. One-time setup. On-prem ready.",
+      "them": [
+        "P",
+        "N",
+        "Q",
+        "P",
+        "P",
+        "Q",
+        "P",
+        "Y",
+        "Y",
+        "Y"
+      ],
+      "price": "Per employee, modular, by quote",
+      "owner": "Independent",
+      "why": [
+        [
+          "Native ServiceNow app",
+          "Not a layer on top: a scoped app inside your instance."
+        ],
+        [
+          "SOPs, run for you",
+          "Fulfillers get the right SOP ranked and executed step by step."
+        ],
+        [
+          "Approve + undo",
+          "Every AI change needs an OK and can be rolled back."
+        ],
+        [
+          "Own the code",
+          "One-time setup instead of per-employee modules."
+        ]
+      ],
+      "seo": "OpsLifter vs Leena AI"
+    },
+    {
+      "slug": "atomicwork",
+      "name": "Atomicwork",
+      "card": "OpsLifter vs Atomicwork",
+      "title": "Keep ServiceNow.",
+      "accent": "Add AI.",
+      "lead": "Atomicwork is an AI-native service desk that can replace ServiceNow over time. OpsLifter keeps your ServiceNow investment and adds AI on top.",
+      "hub": "Keep ServiceNow. Add AI.",
+      "them": [
+        "P",
+        "N",
+        "Q",
+        "P",
+        "P",
+        "Q",
+        "Q",
+        "Y",
+        "Y",
+        "Y"
+      ],
+      "price": "Usage + outcome pricing (published)",
+      "owner": "Independent",
+      "why": [
+        [
+          "No rip-and-replace",
+          "Your workflows, CMDB, SLAs and reports stay where they are."
+        ],
+        [
+          "Inside Employee Center",
+          "No new portal to migrate employees to."
+        ],
+        [
+          "SOPs your team already trusts",
+          "Runs your approved SOPs, step by step."
+        ],
+        [
+          "On-prem option",
+          "For data that must stay in your data centre."
+        ]
+      ],
+      "seo": "OpsLifter vs Atomicwork"
+    },
+    {
+      "slug": "build-vs-buy",
+      "name": "Building it yourself",
+      "card": "OpsLifter vs building it yourself",
+      "title": "25 agents on day one,",
+      "accent": "not a 12-month project.",
+      "lead": "You could wire an LLM to ServiceNow yourself. OpsLifter gives you the hard parts already built, and the code to keep.",
+      "hub": "25 agents on day one, not a 12-month project.",
+      "them": [
+        "P",
+        "P",
+        "N",
+        "N",
+        "P",
+        "N",
+        "Y",
+        "Y",
+        "P",
+        "P"
+      ],
+      "price": null,
+      "owner": null,
+      "extra": [
+        [
+          "Time to first value",
+          "Months (build, secure, test)",
+          "Weeks · 4-week pilot"
+        ],
+        [
+          "Ongoing upkeep",
+          "Your team maintains prompts, connectors, guardrails",
+          "Ready-made agents; code is yours"
+        ]
+      ],
+      "why": [
+        [
+          "25 ready-made agents",
+          "Triage, knowledge & SOPs, ticket drafting, request fulfilment, ops & events, data Q&A."
+        ],
+        [
+          "Guardrails built in",
+          "PII masking, role-based access, approvals, audit log and undo."
+        ],
+        [
+          "Any model, any cloud",
+          "Switch models by configuration, not code."
+        ],
+        [
+          "You still own it",
+          "Full code ownership and developer training."
+        ]
+      ],
+      "seo": "OpsLifter vs building it yourself"
+    }
+  ],
+  "sources": {
+    "leena-ai": [
+      "https://leena.ai/platform/enterprise-agentic-ai-trust-security (27 Nov 2026): model-agnostic (Claude, GPT, Llama, Gemini, WorkLM); deployment multi-tenant, single-tenant or private VPC in AWS/Azure/GCP, no on-prem; grey areas and high-risk actions go to a human approver; no undo mentioned"
+    ],
+    "atomicwork": [
+      "https://www.atomicwork.com/ (27 Nov 2026): bring your own models (OpenAI, Anthropic, Gemini); deploys on top of ServiceNow or Jira SM; data residency US/EU/APAC, no on-prem mentioned; approvals in role-based access; no undo of AI actions mentioned; no SOP/runbook execution mentioned"
+    ],
+    "resolve-espressive": [
+      "https://espressive.com/platform/products/barista-llm-gateway (27 Nov 2026): LLM Gateway lets Barista pick a response from an LLM such as ChatGPT or Google Gemini (partial model choice)"
+    ],
+    "moveworks": [
+      "https://www.moveworks.com/us/en/faq (27 Nov 2026): model-agnostic, multi-LLM; Moveworks picks the model per task (customer choice limited; own LLM only via custom integration per developer.moveworks.com)"
+    ]
+  },
+  "checkedOn": "27 Nov 2026"
+}

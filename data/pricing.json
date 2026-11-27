@@ -1,7 +1,9 @@
 {
   "_howTo": "Edit prices, included items and add-ons here. 'plans' are the one-time setup options; 'includes' is shown on every plan; 'addons' fill the third card. 'plan' is the ?plan= value sent to /contact/ (allowed: cloud, onprem, addons, pilot). 'featured' + 'badge' highlight one card. 'pilot.price' shows in the pilot strip once set.",
   "_TODO": "pilot.price: add the real pilot price (e.g. \"$X fixed fee\"). Hidden while empty.",
-  "pilot": { "price": "" },
+  "pilot": {
+    "price": ""
+  },
   "note": "Prices in USD for a one-time setup. Add-ons are scoped and quoted separately.",
   "plans": [
     {
@@ -33,10 +35,11 @@
     "name": "Add-ons",
     "plan": "addons",
     "tag": "As you grow",
-    "summary": "Extend OpsLifter beyond IT and beyond ServiceNow.",
+    "summary": "Extend OpsLifter to more channels, departments and tools.",
     "items": [
-      "Additional modules, e.g. HR and Finance services",
-      "Custom integrations, e.g. Slack, Jira and other ITSM tools",
+      "Microsoft Teams and Slack",
+      "More departments: HR, Finance, Facilities, Procurement, Legal",
+      "Custom integrations, e.g. Jira and other ITSM tools",
       "On-demand support"
     ]
   }

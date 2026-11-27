@@ -12,8 +12,16 @@
     "OpsLifter runs in your environment (AWS, Azure, Google Cloud or on-prem). People sign in with your company SSO, each role sees only what it may, personal data is masked before any AI model sees it, and every chat, approval and change is logged."
   ],
   [
+    "Where does our data go?",
+    "Your records stay in ServiceNow, which stays your system of record. OpsLifter runs in your own cloud or on-prem, masks personal data before any AI model sees it, and reads and writes ServiceNow only through its API with your roles applied."
+  ],
+  [
     "Which AI model does OpsLifter use?",
-    "Your choice. OpsLifter is model-agnostic: it works with Google Gemini, Anthropic Claude, OpenAI GPT or a private model, and you can switch by configuration, not code. A Master Agent routes each request to a specialist agent."
+    "Google Gemini by default. The Platform Owner can switch to another supported model, such as Anthropic Claude, OpenAI GPT or a self-hosted model, for the whole instance or per department, by configuration, not code. A Master Agent routes each request to a specialist agent."
+  ],
+  [
+    "Is our data used to train AI models?",
+    "Not by the major AI providers' business services. Under their published terms, the paid Gemini API and Vertex AI (Google), the Anthropic API and the OpenAI API don't use your prompts or outputs to train their models by default. With a self-hosted model, your data never leaves your environment."
   ],
   [
     "Where do the AI's answers come from?",
@@ -28,8 +36,24 @@
     "A one-time setup: $75K in your cloud or $95K on-prem, in USD. It includes 25 ready-made AI agents, ITSM and ITOM coverage, developer training and full code ownership. Add-ons such as extra modules, custom integrations and on-demand support are scoped and quoted separately. Every engagement starts with a 4-week pilot."
   ],
   [
-    "Does it work with Microsoft Teams, Slack, Jira or HR and Finance?",
-    "Yes, through add-ons. OpsLifter is built for ServiceNow ITSM and ITOM, inside the Employee Center and the service desk. Slack, Jira and other ITSM tools can be connected as a custom integration, and HR and Finance services can be added as extra modules. Microsoft Teams and mobile are next on the roadmap."
+    "Does it work with Microsoft Teams and Slack?",
+    "Yes. Employees can ask OpsLifter in Microsoft Teams or Slack, and fulfillers can approve AI changes in the thread. ServiceNow stays your system of record. Teams and Slack are set up as add-ons; Jira and other ITSM tools can be connected as a custom integration."
+  ],
+  [
+    "Do employees need a ServiceNow login to use it in Teams or Slack?",
+    "No. They sign in once with company SSO, and OpsLifter maps them to their ServiceNow user."
+  ],
+  [
+    "Can approvals happen in chat?",
+    "Yes. Only people with the right ServiceNow role see Approve, and every approval is logged in ServiceNow."
+  ],
+  [
+    "Does it work beyond IT, for HR, Finance and more?",
+    "Yes. The same assistant can answer HR, Finance, Facilities, Procurement and Legal, from your own resolved cases and approved SOPs. OpsLifter works with the ServiceNow apps you run: start with one department in a pilot, and add more when it works."
+  ],
+  [
+    "Is HR data kept private?",
+    "Yes. OpsLifter follows your ServiceNow roles and access rules, so people only see what they already can, in HR and every other department."
   ],
   [
     "Can CubeSimple run OpsLifter for us?",
@@ -37,6 +61,6 @@
   ],
   [
     "Who uses OpsLifter?",
-    "Employees use it to get help, report issues, make requests and track tickets. Fulfillers use it to investigate, run SOPs and resolve tickets. Admins configure agents, users and settings."
+    "Employees use it to get help, report issues, make requests and track tickets. Fulfillers use it to investigate, run SOPs and resolve tickets. Platform Owners pick the AI model, set approval rules, curate SOPs and watch the results."
   ]
 ]
