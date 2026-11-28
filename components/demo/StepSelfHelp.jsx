@@ -45,7 +45,7 @@ export default function StepSelfHelp({ s, update, go }) {
             <span className="av ai"><Icon name="spark" size={14} /></span>
             <div className="bubble">
               <p className="lead-in">Here’s what fixed this for others. Try these steps:</p>
-              <ol className="ix-steps">{SELF_HELP_STEPS.map(([b, d]) => <li key={b}><b>{b}</b> {d}</li>)}</ol>
+              <ol className="ix-steps">{SELF_HELP_STEPS.map(([b, d]) => <li key={b}><b>{b}</b> <em>{d}</em></li>)}</ol>
               <p className="src">Solution based on incidents: {SOURCE_INCIDENTS.map((i) => <code key={i}>{i}</code>)}</p>
               {!s.resolved && (
                 <div className="ix-yn">
