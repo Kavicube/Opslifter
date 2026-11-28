@@ -35,6 +35,8 @@ export default function HomePage() {
       <LiveDemo />
       <WorksWith />
       <Calculator />
+      <Pricing />
+      <FAQ />
       <Pillars />
       <Overview />
       <Challenge />
@@ -48,9 +50,7 @@ export default function HomePage() {
       <WhyOpsLifter />
       <Delivery />
       <Team />
-      <Pricing />
       <Demo />
-      <FAQ />
       {/* right-edge rail: section dots (desktop) above the TRY / CONTACT buttons */}
       <div className="side-rail">
         <SectionDots />

@@ -11,6 +11,8 @@ export const SECTIONS = [
   ['live-demo', 'Live demo'],
   ['works-with', 'Works with'],
   ['savings', 'Savings'],
+  ['pricing', 'Pricing'],
+  ['faq', 'FAQ'],
   ['how-it-works', 'How it works'],
   ['challenge', 'The problem'],
   ['who-we-serve', "Who it's for"],
@@ -23,9 +25,7 @@ export const SECTIONS = [
   ['why-opslifter', 'Why OpsLifter'],
   ['delivery', 'How we deliver'],
   ['team', 'Who builds it'],
-  ['pricing', 'Pricing'],
   ['demo', 'Demos'],
-  ['faq', 'FAQ'],
 ];
 
 export default function SectionDots() {
