@@ -34,7 +34,11 @@ const jsonLd = [
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${inter.variable} ${sora.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved light/dark choice before the page paints (no flash). Dark is the default. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}" }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

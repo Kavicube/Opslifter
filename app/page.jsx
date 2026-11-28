@@ -1,4 +1,5 @@
 // Home page = the sections stacked in order. Re-order or remove a line to change the page.
+import Intro from '@/components/sections/Intro';
 import Hero from '@/components/sections/Hero';
 import Pillars from '@/components/sections/Pillars';
 import Overview from '@/components/sections/Overview';
@@ -24,6 +25,7 @@ export const metadata = { title: { absolute: 'OpsLifter — AI assistant for Ser
 export default function HomePage() {
   return (
     <>
+      <Intro />
       <Hero />
       <Pillars />
       <Overview />
