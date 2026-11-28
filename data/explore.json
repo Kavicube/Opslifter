@@ -1,0 +1,28 @@
+{
+  "_howTo": "The 6 topic pages. Used by the header 'Product' menu (components/Header.jsx) and the 'Pick a topic' cards at the end of the home page (components/sections/Explore.jsx). icon = a name from components/Icons.jsx.",
+  "pages": [
+    { "icon": "cog", "title": "How it works", "text": "3 steps, the 4 pillars and the architecture.", "href": "/how-it-works/", "group": "Product" },
+    { "icon": "users", "title": "Who it's for", "text": "Employees, fulfillers, Platform Owners. IT, HR, Finance and more.", "href": "/who-its-for/", "group": "Product" },
+    { "icon": "chart", "title": "Why OpsLifter", "text": "The problem, the results, and how we compare.", "href": "/why-opslifter/", "group": "Proof" },
+    { "icon": "bolt", "title": "Use cases", "text": "Real fixes and requests, step by step.", "href": "/use-cases/", "group": "Proof" },
+    { "icon": "calendar", "title": "How we deliver", "text": "Pilot to go-live, and the team who builds it.", "href": "/how-we-deliver/", "group": "Working with us" },
+    { "icon": "play", "title": "Demos", "text": "Watch OpsLifter on real tickets.", "href": "/videos/", "group": "Working with us" }
+  ],
+  "moved": {
+    "_howTo": "Old home-page #links -> where that section lives now. The home page sends visitors there (components/OldHashRedirect.jsx).",
+    "how-it-works": "/how-it-works/#how-it-works",
+    "architecture": "/how-it-works/#architecture",
+    "who-we-serve": "/who-its-for/#who-we-serve",
+    "platform-owner": "/who-its-for/#platform-owner",
+    "teams-slack": "/who-its-for/#teams-slack",
+    "departments": "/who-its-for/#departments",
+    "challenge": "/why-opslifter/#challenge",
+    "benefits": "/why-opslifter/#benefits",
+    "why-opslifter": "/why-opslifter/#why-opslifter",
+    "delivery": "/how-we-deliver/#delivery",
+    "team": "/how-we-deliver/#team",
+    "use-cases": "/use-cases/",
+    "demo": "/videos/",
+    "try": "/#live-demo"
+  }
+}

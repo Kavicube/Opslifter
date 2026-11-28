@@ -39,7 +39,7 @@ export default async function ComparePage({ params }) {
           <SectionHead eyebrow="Compare" title={p.title} accent={p.accent} intro={p.lead}
             right={<>
               <a className="btn btn-orange" href="/contact/" data-demo data-cta={`compare_${p.slug}_book`}>Book a demo <ArrowIcon size={18} /></a>
-              <a className="btn btn-line" href="/#demo" data-cta={`compare_${p.slug}_watch`}><PlayIcon size={16} color="currentColor" /> Watch 3-min demo</a>
+              <a className="btn btn-line" href="/videos/" data-cta={`compare_${p.slug}_watch`}><PlayIcon size={16} color="currentColor" /> Watch 3-min demo</a>
             </>} />
           <div className="table-scroll">
             <table className="cmp-table">

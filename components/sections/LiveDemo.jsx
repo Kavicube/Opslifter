@@ -57,7 +57,7 @@ export default function LiveDemo() {
               <ul className="ld-meta">
                 <li><Icon name="clock" size={15} />30 sec to 2 min</li>
                 <li><Icon name="shield" size={15} />Sample data</li>
-                <li><Icon name="play" size={15} /><Link href="/#demo">Prefer a video?</Link></li>
+                <li><Icon name="play" size={15} /><Link href="/videos/">Prefer a video?</Link></li>
               </ul>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function LiveDemo() {
               {level < 2
                 ? <button type="button" className="ld-next" onClick={() => setLevel(level + 1)}>Next: {d.levels[level + 1].name}<Icon name="arrowRight" size={18} /></button>
                 : <button type="button" className="ld-next" onClick={() => { restart(); setLevel(0); }}>Start again<Icon name="undo" size={18} /></button>}
-              <Link className="ld-video" href="/#demo"><Icon name="play" size={16} />Prefer a video?</Link>
+              <Link className="ld-video" href="/videos/"><Icon name="play" size={16} />Prefer a video?</Link>
             </aside>
           </div>
         )}

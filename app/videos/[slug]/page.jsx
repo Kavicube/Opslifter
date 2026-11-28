@@ -52,7 +52,7 @@ export default async function VideoPage({ params }) {
           <aside>
             <CopyLinkButton url={absoluteUrl(watchUrl(video))} label="Copy link to this demo" className="btn btn-line" />
             <a className="btn btn-orange" href="/contact/" data-demo data-cta="watch_book">Book a demo</a>
-            <Link className="btn btn-line" href="/#how-it-works">How OpsLifter works <ArrowIcon /></Link>
+            <Link className="btn btn-line" href="/how-it-works/">How OpsLifter works <ArrowIcon /></Link>
           </aside>
         </div>
       </section>

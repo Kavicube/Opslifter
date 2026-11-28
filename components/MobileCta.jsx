@@ -22,7 +22,7 @@ export default function MobileCta() {
   }, []);
   return (
     <div className={`mobile-cta${show ? ' show' : ''}`} aria-hidden={!show}>
-      <Link className="btn btn-line" href="/#demo" tabIndex={show ? 0 : -1} data-cta="mobile_demo"><PlayIcon size={14} color="currentColor" /> Demo</Link>
+      <Link className="btn btn-line" href="/videos/" tabIndex={show ? 0 : -1} data-cta="mobile_demo"><PlayIcon size={14} color="currentColor" /> Demo</Link>
       <a className="btn btn-orange" href="/contact/" data-demo tabIndex={show ? 0 : -1} data-cta="mobile_book">Book a demo</a>
     </div>
   );

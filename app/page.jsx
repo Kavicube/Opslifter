@@ -5,22 +5,10 @@ import BeforeAfter from '@/components/sections/BeforeAfter';
 import LiveDemo from '@/components/sections/LiveDemo';
 import WorksWith from '@/components/sections/WorksWith';
 import Calculator from '@/components/sections/Calculator';
-import Pillars from '@/components/sections/Pillars';
-import Overview from '@/components/sections/Overview';
-import Challenge from '@/components/sections/Challenge';
-import WhoWeServe from '@/components/sections/WhoWeServe';
-import Benefits from '@/components/sections/Benefits';
-import UseCases from '@/components/sections/UseCases';
-import Architecture from '@/components/sections/Architecture';
-import WhyOpsLifter from '@/components/sections/WhyOpsLifter';
-import Delivery from '@/components/sections/Delivery';
 import Pricing from '@/components/sections/Pricing';
-import Demo from '@/components/sections/Demo';
 import FAQ from '@/components/sections/FAQ';
-import Team from '@/components/sections/Team';
-import TeamsSlack from '@/components/sections/TeamsSlack';
-import Departments from '@/components/sections/Departments';
-import PlatformOwner from '@/components/sections/PlatformOwner';
+import Explore from '@/components/sections/Explore';
+import OldHashRedirect from '@/components/OldHashRedirect';
 import StickyActions from '@/components/StickyActions';
 import SectionDots from '@/components/SectionDots';
 
@@ -37,20 +25,8 @@ export default function HomePage() {
       <Calculator />
       <Pricing />
       <FAQ />
-      <Pillars />
-      <Overview />
-      <Challenge />
-      <WhoWeServe />
-      <PlatformOwner />
-      <UseCases />
-      <TeamsSlack />
-      <Departments />
-      <Benefits />
-      <Architecture />
-      <WhyOpsLifter />
-      <Delivery />
-      <Team />
-      <Demo />
+      <Explore />
+      <OldHashRedirect />
       {/* right-edge rail: section dots (desktop) above the TRY / CONTACT buttons */}
       <div className="side-rail">
         <SectionDots />
