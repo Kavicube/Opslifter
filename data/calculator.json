@@ -1,0 +1,17 @@
+{
+  "_howTo": "Savings calculator (components/sections/Calculator.jsx). Change the rates here; the page does the maths live. Keep rates in line with real pilot results.",
+  "_TODO": "aiSolved and faster are SAMPLE pilot rates. Replace with the real US Pharma pilot figures before launch, and keep data/proof.json in step.",
+  "eyebrow": "What it is worth",
+  "title": "What could OpsLifter",
+  "accent": "save you?",
+  "intro": "Three numbers in. Your saving out.",
+  "aiSolved": 0.48,
+  "faster": 0.30,
+  "setup": 75000,
+  "hoursPerPerson": 160,
+  "inputs": [
+    { "key": "tickets", "label": "Tickets per month", "min": 500, "max": 10000, "step": 100, "value": 2000, "fmt": "num", "maxLabel": "10,000+" },
+    { "key": "minutes", "label": "Minutes per ticket", "min": 5, "max": 60, "step": 1, "value": 20, "fmt": "min" },
+    { "key": "rate", "label": "Cost per hour", "min": 20, "max": 100, "step": 1, "value": 40, "fmt": "usd" }
+  ]
+}

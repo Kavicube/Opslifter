@@ -9,6 +9,8 @@ export const SECTIONS = [
   ['agents', 'AI agents'],
   ['before-after', 'Before → After'],
   ['live-demo', 'Live demo'],
+  ['works-with', 'Works with'],
+  ['savings', 'Savings'],
   ['how-it-works', 'How it works'],
   ['challenge', 'The problem'],
   ['who-we-serve', "Who it's for"],

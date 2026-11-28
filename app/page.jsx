@@ -3,6 +3,8 @@ import Intro from '@/components/sections/Intro';
 import Agents from '@/components/sections/Agents';
 import BeforeAfter from '@/components/sections/BeforeAfter';
 import LiveDemo from '@/components/sections/LiveDemo';
+import WorksWith from '@/components/sections/WorksWith';
+import Calculator from '@/components/sections/Calculator';
 import Pillars from '@/components/sections/Pillars';
 import Overview from '@/components/sections/Overview';
 import Challenge from '@/components/sections/Challenge';
@@ -31,6 +33,8 @@ export default function HomePage() {
       <Agents />
       <BeforeAfter />
       <LiveDemo />
+      <WorksWith />
+      <Calculator />
       <Pillars />
       <Overview />
       <Challenge />

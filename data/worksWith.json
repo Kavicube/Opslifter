@@ -1,0 +1,34 @@
+{
+  "_howTo": "The 'Works with' hub (components/sections/WorksWith.jsx). Each item: name + logo (a file in /public/brand) OR fallback (short text on a coloured tile). Only list tools OpsLifter really supports.",
+  "_TODO": "Logos: Teams + Slack from the CC0 \"SVG Logos\" set; ServiceNow mark from Devicon (MIT). Check each brand's logo-use rules before launch.",
+  "eyebrow": "Works with",
+  "title": "One hub.",
+  "accent": "Your tools around it.",
+  "intro": "No new tool to learn. ServiceNow stays your system of record.",
+  "hub": "inside your ServiceNow",
+  "groups": [
+    { "icon": "chat", "title": "Ask from", "sub": "Where people type", "items": [
+      { "name": "Microsoft Teams", "logo": "/brand/apps/microsoft-teams.svg" },
+      { "name": "Slack", "logo": "/brand/apps/slack.svg" },
+      { "name": "Employee Center", "logo": "/brand/apps/servicenow.svg" }
+    ] },
+    { "icon": "layers", "title": "Works in", "sub": "Where the work lands", "items": [
+      { "name": "ServiceNow ITSM", "logo": "/brand/apps/servicenow.svg" },
+      { "name": "ServiceNow ITOM", "logo": "/brand/apps/servicenow.svg" },
+      { "name": "HR Service Delivery", "logo": "/brand/apps/servicenow.svg" },
+      { "name": "Jira", "logo": "/brand/jira.svg" }
+    ] },
+    { "icon": "cloud", "title": "Runs on", "sub": "Your cloud or yours", "items": [
+      { "name": "AWS", "logo": "/brand/cloud/aws.svg" },
+      { "name": "Microsoft Azure", "logo": "/brand/cloud/azure.svg" },
+      { "name": "Google Cloud", "logo": "/brand/cloud/google-cloud.svg" },
+      { "name": "On-prem", "icon": "server", "color": "#5b6478" }
+    ] },
+    { "icon": "sparkles", "title": "Thinks with", "sub": "Pick your AI model", "items": [
+      { "name": "Google Gemini", "logo": "/brand/ai/gemini.svg", "tag": "Default" },
+      { "name": "Anthropic Claude", "logo": "/brand/ai/claude.svg" },
+      { "name": "OpenAI GPT", "logo": "/brand/ai/openai.svg" },
+      { "name": "Self-hosted model", "icon": "cog", "color": "#5b6478" }
+    ] }
+  ]
+}
