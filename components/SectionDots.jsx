@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react';
 
 export const SECTIONS = [
   ['top', 'Top'],
+  ['agents', 'AI agents'],
+  ['before-after', 'Before → After'],
   ['live-demo', 'Live demo'],
   ['how-it-works', 'How it works'],
   ['challenge', 'The problem'],

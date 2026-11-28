@@ -1,0 +1,39 @@
+{
+  "_howTo": "The 'Before → After' timeline section (components/sections/BeforeAfter.jsx). Segment start/width are % of the 3-day calendar (Mon 9:00 → Thu 9:00 = 100%). type: 'wait' (striped) or 'work' (grey). Icons are names from components/Icons.jsx.",
+  "_TODO": "SAMPLE STORY written by Claude (Emma, VPN, 2 days → 3 min). Replace with a real pilot story and real times before publishing.",
+  "eyebrow": "Before → After",
+  "title": "Same VPN request.",
+  "accent": "Two timelines.",
+  "intro": "Striped = waiting. Orange = OpsLifter. Drawn to scale.",
+  "days": [["Mon", "9:00 am"], ["Tue", "9:00 am"], ["Wed", "9:00 am"]],
+  "person": "E",
+  "before": {
+    "label": "Before",
+    "sub": "Email + ticket queue",
+    "end": "Wed 11:40",
+    "endAt": 76.5,
+    "total": "2 days",
+    "facts": "4 people · 3 emails · 1 re-route",
+    "segments": [
+      { "start": 0, "width": 1.6, "type": "work", "icon": "mail", "label": "", "time": "" },
+      { "start": 1.9, "width": 14, "type": "wait", "icon": "hourglass", "label": "In queue", "time": "4 h" },
+      { "start": 16.2, "width": 10, "type": "work", "icon": "route", "label": "Re-route", "time": "1 h" },
+      { "start": 26.5, "width": 35.5, "type": "wait", "icon": "hourglass", "label": "Waiting on Network team", "time": "1 day" },
+      { "start": 62.3, "width": 9, "type": "work", "icon": "wrench", "label": "Fix found", "time": "2 h" },
+      { "start": 71.6, "width": 3.4, "type": "work", "icon": "reply", "label": "", "time": "" }
+    ]
+  },
+  "after": {
+    "label": "With OpsLifter",
+    "sub": "Chat in Teams",
+    "window": "Mon 9:02 → 9:05",
+    "total": "3 min",
+    "facts": "1 chat · 1 approval · fully logged",
+    "steps": [
+      { "icon": "chat", "label": "Emma asks in Teams", "time": "0 s" },
+      { "icon": "sparkles", "label": "AI finds the fix", "time": "10 s" },
+      { "icon": "userCheck", "label": "Mark approves", "time": "2 min" },
+      { "icon": "checkCircle", "label": "Access back", "time": "30 s" }
+    ]
+  }
+}

@@ -1,6 +1,8 @@
 // Home page = the sections stacked in order. Re-order or remove a line to change the page.
 import Intro from '@/components/sections/Intro';
-import Hero from '@/components/sections/Hero';
+import Agents from '@/components/sections/Agents';
+import BeforeAfter from '@/components/sections/BeforeAfter';
+import LiveDemo from '@/components/sections/LiveDemo';
 import Pillars from '@/components/sections/Pillars';
 import Overview from '@/components/sections/Overview';
 import Challenge from '@/components/sections/Challenge';
@@ -26,7 +28,9 @@ export default function HomePage() {
   return (
     <>
       <Intro />
-      <Hero />
+      <Agents />
+      <BeforeAfter />
+      <LiveDemo />
       <Pillars />
       <Overview />
       <Challenge />

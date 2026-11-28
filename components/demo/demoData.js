@@ -1,6 +1,6 @@
 // All mock data for the interactive hero demo. Sample data only, no real people or systems.
-export const USER = { name: 'Alex Morgan', initials: 'AM' };
-export const AGENT = { name: 'Jordan Lee', initials: 'JL' };
+export const USER = { name: 'Emma', initials: 'E' };
+export const AGENT = { name: 'Frank', initials: 'F' };
 export const INCIDENT = 'INC0075301';
 export const QUERY = "I'm facing issues with my RSA authentication";
 
