@@ -13,19 +13,7 @@ export const SECTIONS = [
   ['savings', 'Savings'],
   ['pricing', 'Pricing'],
   ['faq', 'FAQ'],
-  ['how-it-works', 'How it works'],
-  ['challenge', 'The problem'],
-  ['who-we-serve', "Who it's for"],
-  ['platform-owner', 'Platform Owner'],
-  ['use-cases', 'Use cases'],
-  ['teams-slack', 'Teams + Slack'],
-  ['departments', 'Beyond IT'],
-  ['benefits', 'Results'],
-  ['architecture', 'Architecture'],
-  ['why-opslifter', 'Why OpsLifter'],
-  ['delivery', 'How we deliver'],
-  ['team', 'Who builds it'],
-  ['demo', 'Demos'],
+  ['explore', 'More topics'],
 ];
 
 export default function SectionDots() {

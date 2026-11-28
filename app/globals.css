@@ -271,6 +271,49 @@ html main > .section.faq-sec{background:var(--surface)}
 .faq-ask{text-align:center;margin:24px auto 0;color:var(--muted);font-size:15px}
 .faq-ask a{color:var(--accent-text);font-weight:700}
 
+/* Header "Product" menu (components/Header.jsx) — screen 9 */
+.nav-drop{position:relative;display:flex}
+.nav-drop-btn{position:relative;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:10px 12px;background:none;border:0;cursor:pointer;font:600 14px/1 var(--body);color:var(--text);white-space:nowrap}
+.nav-drop-btn:hover,.nav-drop.show .nav-drop-btn{color:var(--accent-text)}
+.nav-drop-btn svg{transition:transform .2s}
+.nav-drop.show .nav-drop-btn svg{transform:rotate(180deg)}
+.nav-drop-btn[aria-current]::after{content:"";position:absolute;left:12px;right:28px;bottom:4px;height:2px;background:var(--accent-text);border-radius:2px}
+.mega{display:none;position:absolute;top:100%;left:-12px;width:640px;padding:16px;gap:16px;grid-template-columns:minmax(0,1fr) 200px;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);z-index:60}
+.nav-drop.show .mega{display:grid}
+.mega ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.nav .mega a{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:12px;white-space:normal;min-height:0}
+.nav .mega a:hover{background:var(--surface-3);color:var(--text)}
+.nav .mega a::after{content:none}
+.mega-ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent-text);display:flex;align-items:center;justify-content:center;flex:none}
+.mega b{display:block;font-size:15px}
+.mega small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.4}
+.nav .mega .mega-try{flex-direction:column;gap:4px;padding:18px;background:radial-gradient(200px 120px at 80% 0%,var(--accent-glow),transparent 60%),var(--surface-3)}
+.mega-try span{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--accent-text);font-weight:700;font-size:14px}
+@media (max-width:1159px){
+  .nav-drop{flex-direction:column;border-bottom:1px solid var(--border)}
+  .nav-drop-btn{display:none}
+  .mega{display:flex!important;flex-direction:column;position:static;width:auto;padding:8px 0;border:0;box-shadow:none;background:none}
+  .mega-try{display:none!important}
+  .nav .mega a{border-bottom:0;padding:10px 0}
+}
+
+/* "Pick a topic" cards, end of the home page (components/sections/Explore.jsx) */
+html main > .section.explore-sec{background:var(--bg)}
+.ex-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ex-card{height:100%;display:flex;flex-direction:column;gap:10px;padding:26px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s}
+.ex-card:hover{border-color:var(--accent-line);transform:translateY(-2px)}
+.ex-ic{width:48px;height:48px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:flex;align-items:center;justify-content:center}
+.ex-card b{font-family:var(--head);font-size:21px;letter-spacing:-.02em}
+.ex-t{font-size:15px;color:var(--muted)}
+.ex-go{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:6px;color:var(--accent-text);font-weight:700;font-size:15px}
+@media (max-width:1023px){.ex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:639px){.ex-grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.ex-card{transition:none}.ex-card:hover{transform:none}}
+
+/* Topic pages: top heading (components/PageHead.jsx) */
+.topic-head h1{font-family:var(--head);font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.04em;margin:0}
+
 /* Before → After: two timelines drawn to scale (components/sections/BeforeAfter.jsx) */
 html main > .section.ba-sec{background:var(--bg)}
 .ba-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}

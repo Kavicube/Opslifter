@@ -7,8 +7,8 @@ import { Icon } from './Icons';
 export default function StickyActions() {
   const tryDemo = (e) => {
     e.preventDefault();
-    const el = document.getElementById('try');
-    if (!el) { window.location.href = '/#try'; return; }
+    const el = document.getElementById('live-demo');
+    if (!el) { window.location.href = '/#live-demo'; return; }
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     el.classList.remove('ix-flash'); void el.offsetWidth; el.classList.add('ix-flash');
     setTimeout(() => el.querySelector('[role=tab][aria-selected=true]')?.focus({ preventScroll: true }), 600);
@@ -20,7 +20,7 @@ export default function StickyActions() {
   // Clicks are tracked by the global data-cta listener in Analytics.jsx.
   return (
     <aside className="sticky-actions" aria-label="Quick actions">
-      <a href="/#try" onClick={tryDemo} className="sa-btn" data-cta="sticky_try">
+      <a href="/#live-demo" onClick={tryDemo} className="sa-btn" data-cta="sticky_try">
         <span className="sa-l">Try</span>
         <span className="sa-ic"><Icon name="play" size={22} /></span>
       </a>

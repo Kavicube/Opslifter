@@ -9,7 +9,7 @@ import { PartnerBadge } from './Proof';
 import { CookieSettingsLink } from './CookieConsent';
 import compare from '@/data/compare.json';
 
-const PRODUCT = [['How it works', '/#how-it-works'], ['Use cases', '/use-cases/'], ['Teams + Slack', '/#teams-slack'], ['Departments', '/#departments'], ['Platform Owner', '/#platform-owner'], ['Architecture', '/#architecture'], ['How we deliver', '/#delivery'], ['Pricing', '/#pricing']];
+const PRODUCT = [['How it works', '/how-it-works/'], ["Who it's for", '/who-its-for/'], ['Why OpsLifter', '/why-opslifter/'], ['Use cases', '/use-cases/'], ['Teams + Slack', '/who-its-for/#teams-slack'], ['Architecture', '/how-it-works/#architecture'], ['How we deliver', '/how-we-deliver/'], ['Pricing', '/#pricing']];
 const RESOURCES = [['All demos', '/videos/'], ...videos.map((v) => [`${v.short} demo`, watchUrl(v)]), ['Security', '/security/'], ...(compare.published ? [['Compare', '/compare/']] : []), ['FAQ', '/#faq']];
 // TODO(page): no /cookies/ page exists yet. When one is added (app/cookies/page.jsx), add ['Cookies', '/cookies/'] here.
 const legalLinks = [['Privacy', '/privacy/'], ['Terms', '/terms/']];

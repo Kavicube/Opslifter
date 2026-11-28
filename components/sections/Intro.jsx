@@ -26,7 +26,7 @@ export default function Intro() {
         </p>
         <div className="btns">
           <a className="btn btn-orange btn-lg" href="/contact/" data-demo data-cta="intro_book">Book a demo <ArrowIcon size={18} /></a>
-          <Link className="btn btn-line btn-lg" href="/#demo" data-cta="intro_watch"><PlayIcon size={16} color="currentColor" /> Watch demo</Link>
+          <Link className="btn btn-line btn-lg" href="/videos/" data-cta="intro_watch"><PlayIcon size={16} color="currentColor" /> Watch demo</Link>
         </div>
         <ul className="intro-chips" aria-label="Key facts">
           <li><Icon name="check" size={16} stroke={2.5} />Built on ServiceNow</li>
@@ -52,7 +52,7 @@ export default function Intro() {
             <ul>
               {NUMS.map((m) => <li key={m.label}><b>{m.value}</b><span>{m.short || m.label}</span></li>)}
             </ul>
-            <a href="/#benefits" className="proof-src">4-week pilot · US Pharma</a>
+            <a href="/why-opslifter/#benefits" className="proof-src">4-week pilot · US Pharma</a>
           </div>
         </div>
       )}
