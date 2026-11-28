@@ -1,6 +1,7 @@
 'use client';
 // Opens the FAQ answer named in the address (e.g. /#faq-is-our-data-secure) and scrolls to it,
-// on page load and whenever the #hash changes. Renders nothing.
+// on page load and whenever the #hash changes. Also unfolds "See all questions" if the answer sits inside it.
+// Renders nothing.
 import { useEffect } from 'react';
 
 export default function FaqHash() {
@@ -10,6 +11,7 @@ export default function FaqHash() {
       if (!id.startsWith('faq-')) return;
       const el = document.getElementById(id);
       if (el?.tagName !== 'DETAILS') return;
+      for (let p = el.parentElement?.closest('details'); p; p = p.parentElement?.closest('details')) p.open = true;
       el.open = true;
       el.scrollIntoView({ block: 'start' });
     };

@@ -238,6 +238,39 @@ html main > .section.calc-sec{background:var(--surface)}
 @media (max-width:639px){.calc-in,.calc-out{padding:22px 20px}.calc-big{font-size:52px}.calc-kp{grid-template-columns:1fr}.calc-leg{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.calc-bar span{transition:none}}
 
+/* Pricing: pilot · cloud · on-prem cards + one "includes" line (components/sections/Pricing.jsx) */
+html main > .section.price-sec{background:var(--bg)}
+.pc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:stretch;max-width:1200px;margin:0 auto}
+.pc-card{display:flex;flex-direction:column;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:26px 26px 24px}
+.pc-card.featured{border:1.5px solid var(--accent);box-shadow:var(--glow);background:radial-gradient(400px 200px at 80% 0%,var(--accent-soft),transparent 60%),var(--surface-2)}
+.pc-name{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-family:var(--head);font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0;max-width:none}
+.pc-name svg{color:var(--accent-text)}
+.pc-badge{font-family:var(--body);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--on-accent);background:var(--accent);border-radius:6px;padding:3px 8px}
+.pc-price{font-family:var(--head);font-weight:800;font-size:46px;line-height:1.1;letter-spacing:-.03em;margin:14px 0 0;max-width:none}
+.pc-per{font-size:14px;color:var(--muted);margin:0;max-width:none}
+.pc-sum{font-size:15px;color:var(--muted);margin:12px 0 20px;max-width:none}
+.pc-card .btn{margin-top:auto;width:100%}
+.pc-inc{list-style:none;margin:24px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:15px;color:var(--muted)}
+.pc-inc li{display:flex;align-items:center;gap:8px}
+.pc-inc svg{color:var(--success)}
+.pc-inc a{color:var(--accent-text);font-weight:700}
+.pc-inc li.pc-add{display:block}
+@media (max-width:1023px){.pc-grid{grid-template-columns:minmax(0,1fr);max-width:560px}.pc-card.featured{order:-1}}
+
+/* FAQ: top 5 + "See all" (components/sections/FAQ.jsx) */
+html main > .section.faq-sec{background:var(--surface)}
+.faq-sec .faq,.faq-ask{max-width:880px;margin-left:auto;margin-right:auto}
+.faq-sec .faq details p{max-width:none}
+.faq-more{border-bottom:0!important}
+.faq .faq-more-btn{justify-content:center;gap:8px;padding:18px 0 4px;color:var(--accent-text);font-family:var(--body);font-size:15px;font-weight:700;letter-spacing:0}
+.faq-more-btn .faq-icon{width:20px;height:20px}
+.faq-more-hide,.faq-more[open]>summary .faq-more-show{display:none}
+.faq-more[open]>summary .faq-more-hide{display:inline}
+.faq-more[open]>summary{padding-bottom:18px}
+.faq-more>details:first-of-type{border-top:1px solid var(--border)}
+.faq-ask{text-align:center;margin:24px auto 0;color:var(--muted);font-size:15px}
+.faq-ask a{color:var(--accent-text);font-weight:700}
+
 /* Before → After: two timelines drawn to scale (components/sections/BeforeAfter.jsx) */
 html main > .section.ba-sec{background:var(--bg)}
 .ba-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
@@ -654,7 +687,7 @@ tbody th{font-weight:600;color:var(--text)}
 .faq-icon{position:relative;flex:none;width:28px;height:28px;border:1.5px solid var(--border-strong);border-radius:50%}
 .faq-icon::before,.faq-icon::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;background:var(--text);transition:transform .2s}
 .faq-icon::after{transform:rotate(90deg)}
-.faq details[open] .faq-icon::after{transform:rotate(0)}
+.faq details[open] > summary .faq-icon::after{transform:rotate(0)}
 .faq details p{color:var(--muted);font-size:15.5px;line-height:1.7;padding:0 48px 24px 0}
 
 /* ---------- Demo page ---------- */
@@ -1082,7 +1115,7 @@ tbody th{font-weight:600;color:var(--text)}
 /* FAQ: orange down-chevron instead of the circled +; flips up when the answer is open */
 .faq-icon{width:24px;height:24px;border:0;border-radius:0;background:var(--accent-text);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center/22px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center/22px;transition:transform .2s}
 .faq-icon::before,.faq-icon::after{content:none}
-.faq details[open] .faq-icon{transform:rotate(180deg)}
+.faq details[open] > summary .faq-icon{transform:rotate(180deg)}
 /* question is an <h3> for SEO, but looks exactly like the old summary text */
 .faq-q{font:inherit;letter-spacing:inherit;color:inherit;margin:0}
 .faq details{scroll-margin-top:84px}
