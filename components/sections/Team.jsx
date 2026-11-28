@@ -6,7 +6,7 @@ import { site } from '@/lib/content';
 const POINTS = [
   ['layers', 'ServiceNow is our core work', 'CubeSimple is an AI-native ServiceNow partner: consulting and implementation, reselling, and running ServiceNow as a service provider.'],
   ['spark', 'We build AI products, not just projects', 'OpsLifter sits alongside Ops Assist AI, our product for asking your data anything across your platforms.'],
-  ['headset', 'Telecom service desks', 'Built with know-how from telecom (ILEC and broadband) IT operations, where volume and uptime matter most.'],
+  ['headset', 'High-volume service desks', 'Built with know-how from busy IT operations across industries, where volume and uptime matter most.'],
   ['hand', 'Hand it over, or we run it', 'Every setup includes developer training and full code ownership. Prefer not to run it? CubeSimple can, as your ServiceNow partner.'],
 ];
 
