@@ -178,8 +178,68 @@ html[data-theme="light"] .logo-on-light{display:block}
 @media (max-width:1023px){.ld-stage{grid-template-columns:minmax(0,1fr)}.ld-levels{grid-template-columns:minmax(0,1fr)}.ld-m{max-width:88%}}
 @media (max-width:639px){.ld-cover{height:380px}.ld-ticket{grid-template-columns:minmax(0,1fr)}.ld-body{padding:16px}}
 
+/* Works with: hub + 4 groups (components/sections/WorksWith.jsx) */
+html main > .section.ww-sec{background:var(--bg)}
+.ww-hub{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);grid-template-areas:"a hub b" "c hub d";gap:36px 56px;align-items:center;margin-top:8px}
+.ww-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ww-lines path{stroke:var(--accent);stroke-width:2;stroke-dasharray:7 7;fill:none;opacity:.6;vector-effect:non-scaling-stroke;animation:ww-flow 1.6s linear infinite}
+@keyframes ww-flow{to{stroke-dashoffset:-28}}
+.ww-core{grid-area:hub;position:relative;justify-self:center;width:280px;height:280px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;
+  background:radial-gradient(circle at 50% 40%,var(--surface-3),var(--surface-2));border:2px solid var(--accent-line);box-shadow:0 0 0 18px var(--accent-soft),0 0 0 40px color-mix(in srgb,var(--accent-soft) 40%,transparent)}
+.ww-core img{height:52px;width:auto}
+.ww-core span{font-size:14px;color:var(--muted)}
+.ww-grp{position:relative;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:20px 22px}
+.ww-grp.g0{grid-area:a}.ww-grp.g1{grid-area:b}.ww-grp.g2{grid-area:c}.ww-grp.g3{grid-area:d}
+.ww-gh{display:flex;align-items:center;gap:10px;margin-bottom:14px;max-width:none}
+.ww-gh svg{color:var(--accent);flex:none}
+.ww-gh b{font-family:var(--head);font-size:20px;letter-spacing:-.02em}
+.ww-gh span{font-size:14px;color:var(--muted)}
+.ww-grp ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ww-grp li{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 16px 8px 10px;background:var(--logo-tile);color:#1f2433;border-radius:14px;font-weight:700;font-size:15px;box-shadow:0 0 0 1px var(--border)}
+.ww-grp li img{height:34px;width:auto;max-width:72px;object-fit:contain}
+.ww-fb{width:34px;height:34px;border-radius:9px;color:#fff;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ww-grp li em{font-style:normal;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#C2510F;background:rgba(247,121,43,.16);border-radius:5px;padding:2px 7px}
+@media (max-width:1023px){
+  .ww-hub{grid-template-columns:minmax(0,1fr);grid-template-areas:"hub" "a" "b" "c" "d";gap:18px}
+  .ww-lines{display:none}
+  .ww-core{width:220px;height:220px;margin-bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){.ww-lines path{animation:none}}
+
+/* Savings calculator: 3 sliders + result (components/sections/Calculator.jsx) */
+html main > .section.calc-sec{background:var(--surface)}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;max-width:1100px;margin:0 auto}
+.calc-in,.calc-out{background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:30px 32px}
+.calc-out{border-color:var(--accent-line);background:radial-gradient(500px 300px at 80% 0%,var(--accent-glow),transparent 60%),var(--surface-2)}
+.calc-row{display:block;margin-bottom:24px}
+.calc-lbl{display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+.calc-lbl b{color:var(--text);font-size:17px}
+.calc-rng{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);opacity:.8}
+.calc-row input{-webkit-appearance:none;appearance:none;width:100%;height:8px;margin:14px 0 8px;border-radius:4px;cursor:pointer;
+  background:linear-gradient(to right,var(--accent) var(--p),var(--surface-3) var(--p))}
+.calc-row input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px var(--accent-line)}
+.calc-row input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px var(--accent-line)}
+.calc-row input:focus-visible{outline:2px solid var(--focus);outline-offset:6px}
+.calc-how{font-size:13px;color:var(--muted);margin:4px 0 0;max-width:none}
+.calc-how b{color:var(--text)}
+.calc-k{font-size:15px;color:var(--muted);margin:0;max-width:none}
+.calc-big{font-family:var(--head);font-size:68px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--accent-text);margin:6px 0 4px;max-width:none}
+.calc-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:22px 0 10px;background:var(--info)}
+.calc-bar span:first-child{background:var(--accent);transition:width .2s}
+.calc-leg{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.calc-leg li{display:flex;align-items:center;gap:8px}
+.calc-leg i{width:12px;height:12px;border-radius:3px}.calc-leg i.a{background:var(--accent)}.calc-leg i.b{background:var(--info)}
+.calc-kp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.calc-kp div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.calc-kp b{font-family:var(--head);font-size:26px;letter-spacing:-.02em}
+.calc-kp span{display:block;font-size:13px;color:var(--muted)}
+.calc-note{text-align:center;font-size:13px;color:var(--muted);margin:16px auto 0}
+@media (max-width:1023px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:639px){.calc-in,.calc-out{padding:22px 20px}.calc-big{font-size:52px}.calc-kp{grid-template-columns:1fr}.calc-leg{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.calc-bar span{transition:none}}
+
 /* Before → After: two timelines drawn to scale (components/sections/BeforeAfter.jsx) */
-main > .section.ba-sec{background:var(--bg)}
+html main > .section.ba-sec{background:var(--bg)}
 .ba-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .ba-key{list-style:none;margin:0 0 var(--head-gap);padding:0;display:flex;gap:18px;font-size:13px;color:var(--muted)}
 .ba-key li{display:flex;align-items:center;gap:8px}
@@ -328,10 +388,10 @@ p{max-width:65ch}
 /* ---------- Sections + headings ---------- */
 .section{padding:var(--section-y) 0;margin:0}
 /* Section backgrounds alternate --bg / --surface (hero + value strip = one band on --bg), so every section reads as its own block. */
-main > .section:nth-child(even){background:var(--surface)}
-main > .section:nth-child(odd){background:var(--bg)}
-main > .section.demo-sec{background:var(--surface)}
-main > .section.agents-sec{background:var(--surface)}
+main > .section:nth-child(odd){background:var(--surface)}
+main > .section:nth-child(even){background:var(--bg)}
+html main > .section.demo-sec{background:var(--surface)}
+html main > .section.agents-sec{background:var(--surface)}
 .page-head{padding:var(--section-y) 0 0;background:var(--surface)}
 .page-head .section-head{margin-bottom:24px}
 /* Heading block (eyebrow · H2 · intro · actions): left-aligned, on the same left edge as the section content (.wrap). */
