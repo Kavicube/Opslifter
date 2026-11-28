@@ -1,4 +1,4 @@
-// Hero: keyword H1, short sub-line, one primary CTA, trust row, and a live, clickable OpsLifter demo
+// Hero (now second, under Intro.jsx): heading, short sub-line, one primary CTA, trust row, and a live, clickable OpsLifter demo
 // (components/demo) that walks through Self-help → AI ticket → Run SOP → Approve.
 import Link from 'next/link';
 import { site } from '@/lib/content';
@@ -8,10 +8,10 @@ import LazyDemo from '../demo/LazyDemo';
 
 export default function Hero() {
   return (
-    <section className="hero" id="top">
+    <section className="hero" id="live-demo">
       <div className="wrap">
         <div className="hero-copy">
-          <h1><span className="h1-pre">AI assistant for ServiceNow</span>Describe it.<br /><span className="accent">Get it sorted.</span></h1>
+          <h2 className="hero-title"><span className="h1-pre">AI assistant for ServiceNow</span>Describe it.<br /><span className="accent">Get it sorted.</span></h2>
           <p className="lead">{site.intro}{site.introStrong && <> <strong>{site.introStrong}</strong></>}</p>
           <div className="btns">
             <a className="btn btn-orange" href="/contact/" data-demo data-cta="hero_book">Book a demo <ArrowIcon size={18} /></a>

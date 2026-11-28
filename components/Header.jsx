@@ -8,6 +8,7 @@ import { site } from '@/lib/content';
 import compare from '@/data/compare.json';
 import { MenuIcon, PlayIcon } from './Icons';
 import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
 
 const NAV = [
   ['How it works', '/#how-it-works', 'how-it-works'],
@@ -92,6 +93,7 @@ export default function Header() {
           })}
         </nav>
         <div className="header-cta">
+          <ThemeToggle />
           <Link className="btn btn-line btn-sm hide-sm" href="/#demo" data-cta="header_watch"><PlayIcon size={14} color="currentColor" /> 3-min demo</Link>
           <a className="btn btn-orange btn-sm" href="/contact/" data-demo data-cta="header_book">Book a demo</a>
           <button className="menu-btn" type="button" aria-label="Menu" aria-expanded={open}
