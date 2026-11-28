@@ -1,0 +1,36 @@
+{
+  "_howTo": "Text for the 'Try it. Pick your level.' demo (components/sections/LiveDemo.jsx). Names follow the site rule: Emma = Employee, Frank = Fulfiller, Mark = Manager, Adham = Admin.",
+  "_TODO": "SAMPLE DATA written by Claude. Nothing in the demo touches a real system.",
+  "eyebrow": "Live demo",
+  "title": "Try it.",
+  "accent": "Pick your level.",
+  "intro": "Pick a level. Click through. Nothing real changes.",
+  "levels": [
+    { "name": "Easy", "sub": "Emma fixes it herself", "time": "30 sec" },
+    { "name": "Medium", "sub": "AI writes the ticket", "time": "1 min" },
+    { "name": "Wow", "sub": "AI runs the fix, Frank approves", "time": "2 min" }
+  ],
+  "easy": {
+    "ask": "My VPN won't connect",
+    "steps": ["Restart the VPN app", "Check your phone clock", "Sign in again"],
+    "source": "From 14 past tickets",
+    "done": "Fixed. No ticket needed.",
+    "facts": [["search", "Found the fix", "in 14 past tickets"], ["ticket", "No ticket", "Emma did it herself"], ["clock", "30 seconds", "start to finish"]]
+  },
+  "medium": {
+    "ask": "Still not working",
+    "reply": "OK. I wrote the ticket for you.",
+    "title": "VPN fails after restart",
+    "fields": [["Category", "Network"], ["Priority", "Medium"], ["Team", "Network"], ["Caller", "Emma"]],
+    "done": "Sent to the Network team.",
+    "facts": [["sparkles", "Ticket filled by AI", "no form to type"], ["search", "No duplicate", "checked open tickets"], ["users", "Right team", "first time"]]
+  },
+  "wow": {
+    "who": "Frank opens Emma's ticket",
+    "whoSub": "AI already did the checks",
+    "checks": ["Check account", "Check VPN server", "Find the cause: access expired"],
+    "change": "Renew VPN access",
+    "done": "Emma is back online.",
+    "facts": [["bot", "AI ran the checks", "reads only, on its own"], ["userCheck", "Change waits for Frank", "nothing runs unchecked"], ["shield", "Logged + undo", "every step"]]
+  }
+}

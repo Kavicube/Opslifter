@@ -1,0 +1,43 @@
+{
+  "_howTo": "The agents shown in the 'Meet your AI agents' section (components/sections/Agents.jsx). One line per agent: icon (a name from components/Icons.jsx), name (2-3 words), sub (3-5 words), team (one of the team ids below) and goals (one or more goal ids). The heading count comes from the length of this list.",
+  "_TODO": "SAMPLE NAMES written by Claude from the site's agent categories (Triage, Knowledge & SOPs, Ticket drafting, Request fulfilment, Ops & events, Data Q&A). Replace with the real 25 before publishing.",
+  "teams": [
+    { "id": "desk", "label": "Service desk" },
+    { "id": "ops", "label": "IT ops" },
+    { "id": "ful", "label": "Fulfillers" },
+    { "id": "biz", "label": "HR + Finance" }
+  ],
+  "goals": [
+    { "id": "tickets", "label": "Fewer tickets" },
+    { "id": "speed", "label": "Faster fixes" },
+    { "id": "noise", "label": "Less alert noise" },
+    { "id": "risk", "label": "Safer changes" }
+  ],
+  "agents": [
+    { "icon": "key", "name": "Password reset", "sub": "Back in a minute", "team": "desk", "goals": ["tickets"] },
+    { "icon": "userPlus", "name": "Access request", "sub": "Asked, approved, granted", "team": "desk", "goals": ["tickets"] },
+    { "icon": "download", "name": "Software install", "sub": "Straight from the catalog", "team": "desk", "goals": ["tickets"] },
+    { "icon": "laptop", "name": "New hardware", "sub": "Laptop, monitor, phone", "team": "desk", "goals": ["tickets"] },
+    { "icon": "fileSearch", "name": "Fix finder", "sub": "Fixes from past tickets", "team": "desk", "goals": ["tickets", "speed"] },
+    { "icon": "book", "name": "Knowledge answers", "sub": "Straight from your KB", "team": "desk", "goals": ["tickets"] },
+    { "icon": "ticket", "name": "Ticket drafting", "sub": "Filled in for you", "team": "desk", "goals": ["speed"] },
+    { "icon": "clock", "name": "Status check", "sub": "Where is my request?", "team": "desk", "goals": ["tickets"] },
+    { "icon": "chat", "name": "Teams + Slack helper", "sub": "Ask where you work", "team": "desk", "goals": ["tickets"] },
+    { "icon": "bellOff", "name": "Alert noise", "sub": "100 alerts become 1", "team": "ops", "goals": ["noise"] },
+    { "icon": "activity", "name": "Event to incident", "sub": "Alert becomes action", "team": "ops", "goals": ["noise", "speed"] },
+    { "icon": "siren", "name": "Major incident", "sub": "Live summary for all", "team": "ops", "goals": ["speed"] },
+    { "icon": "route", "name": "Root cause", "sub": "Finds what changed", "team": "ops", "goals": ["speed"] },
+    { "icon": "gitBranch", "name": "Change risk", "sub": "Checked before go-live", "team": "ops", "goals": ["risk"] },
+    { "icon": "server", "name": "Health check", "sub": "Before users notice", "team": "ops", "goals": ["noise", "risk"] },
+    { "icon": "shield", "name": "Patch helper", "sub": "Plans and tracks patches", "team": "ops", "goals": ["risk"] },
+    { "icon": "layers", "name": "CMDB clean-up", "sub": "Finds stale records", "team": "ops", "goals": ["risk"] },
+    { "icon": "db", "name": "Data Q&A", "sub": "Ask your ServiceNow data", "team": "ops", "goals": ["speed"] },
+    { "icon": "search", "name": "Smart triage", "sub": "Right team, first time", "team": "ful", "goals": ["speed"] },
+    { "icon": "play", "name": "SOP runner", "sub": "Runs steps, you approve", "team": "ful", "goals": ["speed", "risk"] },
+    { "icon": "list", "name": "Ticket summary", "sub": "Long thread in 3 lines", "team": "ful", "goals": ["speed"] },
+    { "icon": "mail", "name": "Reply drafting", "sub": "Updates written for you", "team": "ful", "goals": ["speed"] },
+    { "icon": "calendar", "name": "Leave questions", "sub": "PTO, holidays, policy", "team": "biz", "goals": ["tickets"] },
+    { "icon": "userCheck", "name": "Onboarding", "sub": "Ready on day one", "team": "biz", "goals": ["tickets"] },
+    { "icon": "wallet", "name": "Expense status", "sub": "Where is my refund?", "team": "biz", "goals": ["tickets"] }
+  ]
+}

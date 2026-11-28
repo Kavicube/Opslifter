@@ -1,7 +1,13 @@
-// First screen: says what OpsLifter is in one line, then 3 steps (Ask → AI fixes → Person approves).
+// First screen: says what OpsLifter is in one line, then 3 steps (Ask → AI fixes → Person approves),
+// then a thin strip with the 3 pilot numbers.
 // The live, clickable demo (Hero.jsx) follows right below it.
 import Link from 'next/link';
 import { PlayIcon, ArrowIcon, Icon } from '../Icons';
+import { proof } from '@/lib/content';
+import { PartnerBadge, ClientLogos } from '../Proof';
+
+// Thin proof strip under the first screen: the pilot numbers from data/proof.json (hidden while empty).
+const NUMS = (proof.pilotMetrics || []).filter((m) => m.value);
 
 const STEPS = [
   ['chat', 'Ask', 'Teams, Slack or portal'],
@@ -37,7 +43,19 @@ export default function Intro() {
           ))}
         </ol>
         <p className="intro-depts">Works for <b>IT · HR · Finance · Facilities</b></p>
+        <PartnerBadge where="hero" />
       </div>
+      <ClientLogos />
+      {NUMS.length > 0 && (
+        <div className="proof-strip">
+          <div className="wrap">
+            <ul>
+              {NUMS.map((m) => <li key={m.label}><b>{m.value}</b><span>{m.short || m.label}</span></li>)}
+            </ul>
+            <a href="/#benefits" className="proof-src">4-week pilot · US Pharma</a>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

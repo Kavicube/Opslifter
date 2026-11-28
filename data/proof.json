@@ -6,26 +6,29 @@
     "text": "Before the pilot, our Tier 1 queue was constantly backed up with repetitive ticket routing and password resets. Within the first few weeks, your tool took a massive load off our analysts, cutting our average resolution times down significantly and letting the team focus on actual escalations.",
     "name": "",
     "role": "Service desk leader",
-    "company": "US telecom (pilot customer)"
+    "company": "US Pharma (pilot customer)"
   },
   "pilotMetrics": [
     {
       "icon": "ticket",
       "value": "48%",
       "placeholder": "XX%",
-      "label": "tickets deflected by AI self-help"
+      "label": "tickets deflected by AI self-help",
+      "short": "tickets solved by AI"
     },
     {
       "icon": "clock",
       "value": "30%",
       "placeholder": "XX%",
-      "label": "faster mean time to resolve (MTTR)"
+      "label": "faster mean time to resolve (MTTR)",
+      "short": "faster fixes"
     },
     {
       "icon": "headset",
       "value": "~500h",
       "placeholder": "XXh",
-      "label": "service-desk hours saved per month"
+      "label": "service-desk hours saved per month",
+      "short": "hours saved / month"
     }
   ],
   "partnerBadge": {
@@ -37,9 +40,9 @@
     "height": 36
   },
   "servicenowLogo": null,
-  "pilotNote": "Results from a 4-week pilot at a US telecom service desk, Oct–Nov 2026, ~600 incidents/month. Your results will vary.",
+  "pilotNote": "Results from a 4-week pilot at a US Pharma service desk, Oct–Nov 2026, ~600 incidents/month. Your results will vary.",
   "pilotSnapshot": {
-    "title": "Pilot snapshot · US telecom service desk",
+    "title": "Pilot snapshot · US Pharma service desk",
     "text": "In a 4-week pilot (Oct–Nov 2026, ~600 incidents a month), OpsLifter deflected 48% of tickets through AI self-help, cut mean time to resolve by 30%, and saved the service desk about 500 hours a month."
   }
 }

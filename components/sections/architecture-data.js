@@ -1,6 +1,6 @@
 // Content for the animated architecture diagram (components/sections/Architecture.jsx).
 // Edit the boxes, links and stories here; the component only renders and animates them.
-// Sample story, no real data: Priya (employee), Arun (fulfiller), Meena (Platform Owner) are invented names.
+// Sample story, no real data: Emma (employee), Frank (fulfiller), Adham (Platform Owner) are invented names.
 
 // Columns of the diagram, left → right (desktop) / top → bottom (phones). `n` ids are used by links and stories.
 export const COLUMNS = [
@@ -83,7 +83,7 @@ export const STORIES = [
   {
     id: 'employee', label: 'Employee asks', short: 'Employee',
     steps: [
-      { n: 'emp', t: 'Priya asks in plain words', s: 'In the Employee Center, Teams or Slack — no forms', say: '“I can’t sign in with RSA.”' },
+      { n: 'emp', t: 'Emma asks in plain words', s: 'In the Employee Center, Teams or Slack — no forms', say: '“I can’t sign in with RSA.”' },
       { n: 'sso', t: 'She is signed in with her company account', s: 'SSO — no new password', g: ['sso'] },
       { n: 'rbac', t: 'OpsLifter checks what she may see', s: 'Role-based access', g: ['rbac'] },
       { n: 'master', t: 'Master Agent understands and plans', s: '“Sign-in issue → find proven fixes first”' },
@@ -91,21 +91,21 @@ export const STORIES = [
       { n: 'conn', t: 'Reads your ServiceNow history', s: 'Resolved incidents + approved SOPs', c: ['Incidents', 'KB'] },
       { n: 'pii', t: 'Personal data is masked', s: 'Names, emails, IDs hidden before the model sees anything', g: ['pii'] },
       { n: 'llm', t: 'Your chosen model writes the answer', s: 'Gemini by default — your choice' },
-      { n: 'emp', t: 'Priya gets 3 safe steps — fixed, no ticket', s: 'If it fails, OpsLifter drafts the ticket for her', say: '“3 people fixed this last week. Try these steps…”', green: true },
+      { n: 'emp', t: 'Emma gets 3 safe steps — fixed, no ticket', s: 'If it fails, OpsLifter drafts the ticket for her', say: '“3 people fixed this last week. Try these steps…”', green: true },
       { n: 'audit', t: 'Everything is logged', s: 'Chat + sources in History & audit', g: ['audit'] },
     ],
   },
   {
     id: 'fulfiller', label: 'Fulfiller resolves', short: 'Fulfiller',
     steps: [
-      { n: 'ful', t: 'Arun opens the ticket', s: 'Agent workspace · INC0075301 · RSA sign-in', say: '“What’s the fix?”' },
+      { n: 'ful', t: 'Frank opens the ticket', s: 'Agent workspace · INC0075301 · RSA sign-in', say: '“What’s the fix?”' },
       { n: 'sso', t: 'Signed in, role checked', s: 'SSO + role-based access', g: ['sso', 'rbac'] },
       { n: 'master', t: 'Master Agent plans the work', s: 'Investigate → pick SOP → run → approve' },
-      { n: 'spec', t: 'Triage + SOP agents investigate', s: 'Already done before Arun reads it', c: ['Triage', 'KS'] },
+      { n: 'spec', t: 'Triage + SOP agents investigate', s: 'Already done before Frank reads it', c: ['Triage', 'KS'] },
       { n: 'conn', t: 'Pulls incident, CMDB and SOP library', s: 'From your ServiceNow', c: ['Incidents', 'CMDB', 'KB'] },
       { n: 'pii', t: 'Personal data masked', s: 'Before any model call', g: ['pii'] },
       { n: 'llm', t: 'Model ranks the best SOP — with the reason', s: '“Reset RSA token · 94% match”' },
-      { n: 'appr', t: 'Arun reviews and approves', s: 'Sees what will change and why — nothing happens without his OK', say: '“Approve step 3: reset token.”', green: true, g: ['appr'] },
+      { n: 'appr', t: 'Frank reviews and approves', s: 'Sees what will change and why — nothing happens without his OK', say: '“Approve step 3: reset token.”', green: true, g: ['appr'] },
       { n: 'snow', t: 'ServiceNow is updated', s: 'Token reset · incident resolved · notes written', green: true },
       { n: 'audit', t: 'Logged — and undo is one click away', s: 'Every change listed with undo', g: ['audit', 'undo'] },
     ],
@@ -113,7 +113,7 @@ export const STORIES = [
   {
     id: 'owner', label: 'Platform Owner sets up', short: 'Owner',
     steps: [
-      { n: 'own', t: 'Meena runs the platform', s: 'Platform Owner', say: '“Use Claude for HR.”' },
+      { n: 'own', t: 'Adham runs the platform', s: 'Platform Owner', say: '“Use Claude for HR.”' },
       { n: 'rbac', t: 'Admin role verified', s: 'Only Platform Owners can change settings', g: ['sso', 'rbac'] },
       { n: 'llm', t: 'She picks the model per department', s: 'IT: Gemini · HR: Claude · switch any time', m: 'claude' },
       { n: 'appr', t: 'She sets approval rules', s: 'Who approves what — by role and risk', green: true, g: ['appr'] },
