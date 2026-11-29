@@ -14,7 +14,7 @@ const TAU = Math.PI * 2, LOOP = 10; // seconds per loop
 // Colours per theme (the header's sun/moon switch sets html[data-theme]).
 const PAL = {
   // dark = "Mix 3": brighter navy, blue glow, faint dot grid; light tickets with an orange/green side stripe
-  dark: { bg: '#0A0F24', bgRGB: '10,15,36', glowRGB: '70,110,255', glow: '.30', ring: [0.75, 0.55, 0.38], hub: '#1E2A55', hubLine: '#FF8C47', dots: 'rgba(142,176,255,.10)', card: 'rgba(255,255,255,.9)', cardLine: 'rgba(255,255,255,0)', cardA: 0.75, bar1: 'rgba(15,21,48,.35)', bar2: 'rgba(15,21,48,.2)', tag: 'rgba(255,255,255,.92)', tagText: '#0F1530', tagLine: false, stripe: true, shadow: 'rgba(70,110,255,.55)', checkInk: '#FFFFFF', logo: '/brand/opslifter-logo-light.png', shade: [0.95, 0.75, 0, 0], shadeP: [0.1, 0.3, 0.96] },
+  dark: { bg: '#0A0F24', bgRGB: '10,15,36', glowRGB: '70,110,255', glow: '.30', ring: [0.75, 0.55, 0.38], hub: '#1E2A55', hubLine: '#FF8C47', logoGlow: 'rgba(255,255,255,.10)', dots: 'rgba(142,176,255,.10)', card: 'rgba(255,255,255,.9)', cardLine: 'rgba(255,255,255,0)', cardA: 0.75, bar1: 'rgba(15,21,48,.35)', bar2: 'rgba(15,21,48,.2)', tag: 'rgba(255,255,255,.92)', tagText: '#0F1530', tagLine: false, stripe: true, shadow: 'rgba(70,110,255,.55)', checkInk: '#FFFFFF', logo: '/brand/opslifter-logo-light.png', shade: [0.95, 0.75, 0, 0], shadeP: [0.1, 0.3, 0.96] },
   light: { bg: '#F7F8FC', bgRGB: '247,248,252', glowRGB: '247,121,43', glow: '.16', hubLine: 'rgba(247,121,43,.8)', dots: '', cardA: 0.55, tagLine: true, stripe: false, ring: [0.55, 0.42, 0.3], hub: '#FFFFFF', card: '#FFFFFF', cardLine: 'rgba(15,21,48,.12)', bar1: 'rgba(15,21,48,.28)', bar2: 'rgba(15,21,48,.15)', tag: '#FFFFFF', tagText: '#0F1530', shadow: 'rgba(15,21,48,.16)', checkInk: '#FFFFFF', logo: '/brand/opslifter-logo.png', shade: [0.96, 0.85, 0.1, 0.15], shadeP: [0, 0.2, 0.96] },
 };
 const rnd = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -42,7 +42,8 @@ export default function HeroCanvas() {
       // desktop: fit the 720px-tall frame to the box height (nothing cut off top or bottom), width follows the box
       // phone: 720px-wide frame fitted to the box width
       const H = PHONE ? 900 : 720, s = PHONE ? cw / 720 : ch / 720, W = PHONE ? 720 : Math.max(1100, cw / s);
-      const ox = PHONE ? 0 : (cw - W * s) / 2, oy = 0;
+      // phone: the box shows only frame rows 50–583 (hub + its tickets), so the headline sits higher on the screen
+      const ox = PHONE ? 0 : (cw - W * s) / 2, oy = PHONE ? -50 * s : 0;
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, cw, ch);
       x.fillStyle = P.bg; x.fillRect(0, 0, cw, ch);
       x.setTransform(dpr * s, 0, 0, dpr * s, dpr * ox, dpr * oy);
@@ -72,7 +73,11 @@ export default function HeroCanvas() {
       x.strokeStyle = P.hubLine; x.lineWidth = 2.5; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.stroke();
       const pulse = 0.5 + 0.5 * Math.sin(ph * TAU * 2);
       x.strokeStyle = `rgba(247,121,43,${0.25 * pulse})`; x.lineWidth = 10; x.beginPath(); x.arc(cx, cy, R + 9 + pulse * 6, 0, TAU); x.stroke();
-      if (logo.complete && logo.naturalWidth) { const lw = R * 1.35, lh = (lw * logo.naturalHeight) / logo.naturalWidth; x.globalAlpha = 0.95; x.drawImage(logo, cx - lw / 2, cy - lh / 2, lw, lh); x.globalAlpha = 1; }
+      if (logo.complete && logo.naturalWidth) {
+        const lw = R * 1.62, lh = (lw * logo.naturalHeight) / logo.naturalWidth; // logo fills most of the hub, fully opaque
+        if (P.logoGlow) { const lg = x.createRadialGradient(cx, cy, 0, cx, cy, R * 0.95); lg.addColorStop(0, P.logoGlow); lg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = lg; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.fill(); }
+        x.drawImage(logo, cx - lw / 2, cy - lh / 2, lw, lh);
+      }
 
       // labelled tickets
       const LB = PHONE ? LABELS_PHONE : LABELS_DESKTOP, n = LB.length;
@@ -96,9 +101,9 @@ export default function HeroCanvas() {
       }
 
       // shade so the headline stays readable (desktop: left side · phone: bottom, where the copy starts)
-      const sh = PHONE ? x.createLinearGradient(0, 0, 0, H) : x.createLinearGradient(0, 0, W, 0);
+      const sh = PHONE ? x.createLinearGradient(0, 470, 0, 600) : x.createLinearGradient(0, 0, W, 0);
       const c4 = (al) => `rgba(${P.bgRGB},${al})`;
-      if (PHONE) { sh.addColorStop(0, c4(P.shadeP[0])); sh.addColorStop(0.45, c4(P.shadeP[1])); sh.addColorStop(0.75, c4(P.shadeP[2])); sh.addColorStop(1, c4(1)); }
+      if (PHONE) { sh.addColorStop(0, c4(0)); sh.addColorStop(1, c4(1)); } // fades into the page just above the headline
       else { sh.addColorStop(0, c4(P.shade[0])); sh.addColorStop(0.36, c4(P.shade[1])); sh.addColorStop(P.shade[2] ? 0.62 : 0.58, c4(P.shade[2])); sh.addColorStop(1, c4(P.shade[3])); }
       x.fillStyle = sh; x.fillRect(-W, -H, W * 3, H * 3);
     }

@@ -1,7 +1,7 @@
 'use client';
 // "Try it. Pick your level." The interactive demo in three levels: Easy (Emma fixes it herself),
 // Medium (AI writes the ticket), Wow (AI runs the checks, Frank approves the change).
-// Nothing renders inside the window until the visitor presses Start, so the page stays light.
+// Before Start, a faded, static preview of the Easy level sits behind the Start button (no demo code runs).
 // Text: data/liveDemo.json. Sample data only.
 import { useState } from 'react';
 import Link from 'next/link';
@@ -47,7 +47,17 @@ export default function LiveDemo() {
 
         {!started ? (
           <div className="ld-cover">
-            <div className="ld-ghost" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+            {/* real preview of the Easy level (Emma in Teams), faded behind the Start button */}
+            <div className="ld-prev" aria-hidden="true">
+              <div className="ld-wh"><span className="ld-tile"><Icon name="chat" size={14} /></span><b>OpsLifter</b><span className="mut">in Teams</span><span className="ld-who">Employee · Emma</span></div>
+              <div className="ld-body">
+                <div className="ld-m u">{E.ask}<small>Emma · 9:02</small></div>
+                <div className="ld-m ai">Try these 3:
+                  <ol className="ld-steps">{E.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+                  <small>{E.source}</small>
+                </div>
+              </div>
+            </div>
             <div className="ld-cc">
               <button type="button" className="ld-play" onClick={() => go(level)} aria-label={`Start the ${d.levels[level].name} demo`}>
                 <PlayIcon size={40} color="currentColor" />

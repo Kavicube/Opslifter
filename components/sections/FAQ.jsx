@@ -48,7 +48,7 @@ export default function FAQ() {
   return (
     <section className="section faq-sec" id="faq" aria-labelledby="faq-title">
       <div className="wrap faq-wrap">
-        <div className="section-head center">
+        <div className="section-head">
           <p className="eyebrow">FAQ</p>
           <h2 id="faq-title">Top <span className="accent">questions</span></h2>
         </div>

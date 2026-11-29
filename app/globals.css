@@ -126,6 +126,9 @@ html[data-theme="light"] .logo-on-light{display:block}
 .ld-lv .t b{display:block;font-size:17px}.ld-lv .t span{font-size:13.5px;color:var(--muted)}
 .ld-lv .tm{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--border-strong);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .ld-cover{position:relative;margin-top:18px;height:440px;border-radius:22px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(600px 300px at 30% 30%,var(--accent-soft),transparent 60%),var(--surface-2)}
+.ld-prev{position:absolute;inset:0;display:flex;flex-direction:column;opacity:.5;pointer-events:none;user-select:none}
+.ld-cover .ld-cc{background:radial-gradient(closest-side,var(--surface-2) 55%,transparent);margin:auto;inset:0}
+@media (max-width:639px){.ld-prev{opacity:.3}.ld-prev .ld-who,.ld-prev .mut{display:none}}
 .ld-ghost{position:absolute;inset:30px;opacity:.35;filter:blur(3px)}
 .ld-ghost i{display:block;height:42px;border-radius:12px;background:var(--surface-3);margin:16px 0}
 .ld-ghost i:nth-child(1){width:40%;margin-left:auto}.ld-ghost i:nth-child(2){width:60%}.ld-ghost i:nth-child(3){width:55%}.ld-ghost i:nth-child(4){width:35%;margin-left:auto}.ld-ghost i:nth-child(5){width:65%}
@@ -1216,7 +1219,7 @@ tbody th{font-weight:600;color:var(--text)}
 
 /* Speed: sections below the hero skip layout + paint until they come near the screen.
    contain-intrinsic-size "auto" remembers each section's real height once it has rendered. */
-main > section:not(.hero):not(.intro-top){content-visibility:auto;contain-intrinsic-size:auto 900px}
+main > section:not(.hero):not(.intro-top):not(.watch-top){content-visibility:auto;contain-intrinsic-size:auto 900px}   /* .watch-top: its player overlaps the next block, so it must never be clipped */
 html.cv-all main > section{content-visibility:visible}   /* set by SectionDots before an in-page jump */
 
 /* Hero demo placeholder (components/demo/LazyDemo.jsx): same size as the demo, so nothing shifts */
