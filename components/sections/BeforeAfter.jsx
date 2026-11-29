@@ -53,6 +53,13 @@ export default function BeforeAfter() {
               ))}
               <div className="ba-end" style={{ left: `${b.endAt}%` }}><Icon name="flag" size={18} /><span>{b.end}</span></div>
             </div>
+            {/* Phones only: the bar labels as a short readable list (the bar above shows the scale). */}
+            <ul className="ba-sm" aria-hidden="true">
+              {b.segments.filter((s) => s.label).map((s) => (
+                <li key={s.label} className={s.type}><Icon name={s.icon} size={14} /><span>{s.label}</span><b>{s.time}</b></li>
+              ))}
+              <li className="end"><Icon name="flag" size={14} /><span>Fixed</span><b>{b.end}</b></li>
+            </ul>
           </div>
 
           <div className="ba-row ba-after">
