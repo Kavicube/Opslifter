@@ -1,6 +1,6 @@
 {
   "_howTo": "Savings calculator (components/sections/Calculator.jsx). Change the rates here; the page does the maths live. Keep rates in line with real pilot results.",
-  "_TODO": "aiSolved and faster are SAMPLE pilot rates. Replace with the real US Pharma pilot figures before launch, and keep data/proof.json in step.",
+  "_note": "aiSolved (48%) and faster (30%) are the real US Pharma pilot rates (confirmed 28 Nov 2026). Pilot desk: ~6,000 tickets/month; at 20 min/ticket this maths gives ~1,270 h/month, shown as ~1,200h in data/proof.json. Keep both files in step.",
   "eyebrow": "What it is worth",
   "title": "What could OpsLifter",
   "accent": "save you?",
