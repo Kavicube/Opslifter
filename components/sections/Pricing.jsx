@@ -38,6 +38,7 @@ export default function Pricing() {
           {includes.map((i) => <li key={i}><Icon name="check" size={18} stroke={2.6} />{i}</li>)}
           <li className="pc-add">+ <a href={`/contact/?plan=${addons.plan}`} data-demo data-cta="pricing_addons">add-ons quoted</a>: Teams, Slack, more departments</li>
         </ul>
+        <p className="pc-where">Cloud or on-prem? <a href="/where-it-runs/" data-cta="pricing_where">See where it runs →</a></p>
       </div>
     </section>
   );

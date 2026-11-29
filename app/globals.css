@@ -1454,5 +1454,40 @@ main > section.pillars{scroll-margin-top:0}
 .cmp-link{margin-top:14px;font-weight:700}.cmp-link a{color:var(--accent-text)}
 .cmp-sub{font-family:var(--head);font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em;margin:0 0 16px}
 
+/* Where it runs (app/where-it-runs/page.jsx) */
+html main > .section.wr-sec{background:var(--bg)}
+.wr-wide{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2)}
+.wr-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.wr-table th,.wr-table td{padding:14px 16px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.wr-table tr:last-child th,.wr-table tr:last-child td{border-bottom:0}
+.wr-table thead th{background:var(--surface-3);font-family:var(--head);font-size:15px}
+.wr-table tbody th{white-space:nowrap;font-weight:700;width:220px}
+.wr-table tbody th svg{color:var(--accent-text);vertical-align:-3px;margin-right:8px}
+.wr-table td{color:var(--muted)}
+.wr-all{text-align:center!important;color:var(--text)!important;background:var(--accent-soft)}
+.wr-p{display:inline-flex;align-items:center;gap:10px}
+.wr-p img{width:28px;height:28px;object-fit:contain;background:var(--logo-tile);border-radius:7px;padding:3px}
+.wr-fb{width:28px;height:28px;border-radius:7px;background:#5b6585;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.wr-cards{display:none}
+.wr-same{margin-top:24px;padding:18px 22px;border:1px solid var(--accent-line);border-radius:var(--radius);background:var(--accent-soft)}
+.wr-same b{font-family:var(--head)}
+.wr-same ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px}
+.wr-same li{display:flex;align-items:center;gap:8px}.wr-same svg{color:var(--success)}
+.wr-cta{margin-top:24px}
+.pc-where{text-align:center;margin:12px 0 0;font-size:15px}.pc-where a{color:var(--accent-text);font-weight:700}
+@media (max-width:767px){
+  .wr-wide{display:none}
+  .wr-cards{display:grid;gap:14px}
+  .wr-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+  .wr-card h3{margin:0 0 10px;font-size:18px}
+  .wr-all-card{border-color:var(--accent-line);background:var(--accent-soft)}
+  .wr-card dl{margin:0}
+  .wr-card dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--border)}
+  .wr-card dt{font-size:13px;font-weight:700;color:var(--text)}
+  .wr-card dd{margin:0;font-size:13.5px;color:var(--muted)}
+  .wr-cta .btn{flex:1 1 100%}
+}
+@media (min-width:1024px){.ex-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 /* Phone header fit (see .theme-toggle): smallest phones get a slightly smaller logo. Kept last so it wins. */
 @media (max-width:389px){.site-header .brand img,.site-header.scrolled .brand img{width:108px;height:auto}}
