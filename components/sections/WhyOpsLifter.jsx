@@ -1,3 +1,4 @@
+import Link from 'next/link';
 // Why OpsLifter: one comparison table with ✓ / – / ✗ (cards on phones), OpsLifter column highlighted.
 import SectionHead from '../SectionHead';
 import { Icon } from '../Icons';
@@ -47,6 +48,7 @@ export default function WhyOpsLifter() {
           <span><Mark v={1} /> partly</span><span className="sep">·</span>
           <span><Mark v={0} /> no</span>
         </p>
+        <p className="cmp-link"><Link href="/compare/">See OpsLifter next to Now Assist, Moveworks, Resolve, Aisera and more →</Link></p>
       </div>
     </section>
   );
