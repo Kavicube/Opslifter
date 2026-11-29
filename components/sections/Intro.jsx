@@ -1,10 +1,13 @@
-// First screen: says what OpsLifter is in one line, then 3 steps (Ask → AI fixes → Person approves),
-// then a thin strip with the 3 pilot numbers.
+// First screen: says what OpsLifter is in one line, over a moving background (HeroVideo: tickets fly
+// into the OpsLifter hub and leave fixed), then 3 steps (Ask → AI fixes → Person approves),
+// then a thin strip with the 3 pilot numbers. Layout of the video band: ./intro-video.css
 // The live, clickable demo (Hero.jsx) follows right below it.
 import Link from 'next/link';
 import { PlayIcon, ArrowIcon, Icon } from '../Icons';
 import { proof } from '@/lib/content';
 import { PartnerBadge, ClientLogos } from '../Proof';
+import HeroVideo from './HeroVideo';
+import './intro-video.css';
 
 // Thin proof strip under the first screen: the pilot numbers from data/proof.json (hidden while empty).
 const NUMS = (proof.pilotMetrics || []).filter((m) => m.value);
@@ -18,7 +21,9 @@ const STEPS = [
 export default function Intro() {
   return (
     <section className="intro-top" id="top">
-      <div className="wrap">
+      <div className="iv-band">
+      <HeroVideo />
+      <div className="wrap iv-copy">
         <p className="eyebrow">AI assistant for ServiceNow</p>
         <h1>Describe it.<br /><span className="accent">Get it sorted.</span></h1>
         <p className="intro-sub">
@@ -32,6 +37,9 @@ export default function Intro() {
           <li><Icon name="check" size={16} stroke={2.5} />Built on ServiceNow</li>
           <li><Icon name="check" size={16} stroke={2.5} />Works in Teams and Slack</li>
         </ul>
+      </div>
+      </div>
+      <div className="wrap iv-rest">
         <ol className="intro-steps" aria-label="How it works">
           {STEPS.map(([icon, title, sub], i) => (
             <li key={title}>
