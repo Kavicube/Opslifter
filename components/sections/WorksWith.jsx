@@ -14,6 +14,34 @@ function Mark({ it }) {
   );
 }
 
+// Phones (screen < 1024px): the same tools as logos circling the hub ("orbit"), with 4 small group cards below.
+// Positions are worked out here: first ring of 7, outer ring with the rest.
+function Orbit() {
+  const items = d.groups.flatMap((g) => g.items);
+  const inner = items.slice(0, 7), outer = items.slice(7);
+  const place = (list, r, turn) => list.map((it, k) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * k) / list.length + turn;
+    return { it, x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) };
+  });
+  const dots = [...place(inner, 31, 0), ...place(outer, 45, 0.2)];
+  return (
+    <div className="ww-orbit">
+      <div className="ww-orb-ring">
+        <span className="ww-orb-r r1" /><span className="ww-orb-r r2" />
+        <div className="ww-orb-core"><Logo loading="lazy" /><span>{d.hub}</span></div>
+        {dots.map(({ it, x, y }) => (
+          <span key={it.name} className="ww-orb-dot" style={{ left: `${x}%`, top: `${y}%` }} title={it.name}><Mark it={it} /></span>
+        ))}
+      </div>
+      <ul className="ww-orb-legend">
+        {d.groups.map((g) => (
+          <li key={g.title}><p><Icon name={g.icon} size={16} /><b>{g.title}</b></p><span>{g.items.map((i) => i.name).join(' · ')}</span></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function WorksWith() {
   return (
     <section className="section ww-sec" id="works-with">
@@ -23,6 +51,7 @@ export default function WorksWith() {
           <h2>{d.title} <span className="accent">{d.accent}</span></h2>
           <p className="intro">{d.intro}</p>
         </div>
+        <Orbit />
         <div className="ww-hub">
           <svg className="ww-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
             <path d="M330 140 C 420 140, 430 230, 450 250" /><path d="M670 140 C 580 140, 570 230, 550 250" />

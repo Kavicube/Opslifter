@@ -10,6 +10,7 @@ const { teams, goals, agents } = data;
 export default function Agents() {
   const [team, setTeam] = useState('all');
   const [goal, setGoal] = useState('all');
+  const [more, setMore] = useState(false); // phones: first 6 only until "Show all" (CSS hides the rest; desktop shows all)
   const shown = agents.filter((a) => (team === 'all' || a.team === team) && (goal === 'all' || a.goals.includes(goal)));
   const reset = () => { setTeam('all'); setGoal('all'); };
 
@@ -43,7 +44,7 @@ export default function Agents() {
           </p>
         </div>
 
-        <ul className="agent-grid">
+        <ul className={`agent-grid${!more && shown.length > 6 ? ' clip' : ''}`}>
           {shown.map((a) => (
             <li key={a.name} className="agent-card">
               <span className="agent-ic"><Icon name={a.icon} size={24} stroke={1.8} /></span>
@@ -51,6 +52,9 @@ export default function Agents() {
             </li>
           ))}
         </ul>
+        {!more && shown.length > 6 && (
+          <button type="button" className="btn btn-line agent-more" onClick={() => setMore(true)} data-cta="agents_more">Show all {shown.length} agents</button>
+        )}
         {shown.length === 0 && <p className="agent-none">No agent for this mix yet. <button type="button" className="link-btn" onClick={reset}>Show all</button></p>}
       </div>
     </section>
