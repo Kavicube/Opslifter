@@ -9,7 +9,7 @@ export default function ContactPage() {
   return (
     <section className="section soft">
       <div className="wrap contact-wrap">
-        <SectionHead eyebrow="Book a demo" title="See OpsLifter on" accent="your ServiceNow."
+        <SectionHead as="h1" eyebrow="Book a demo" title="See OpsLifter on" accent="your ServiceNow."
           intro={<>Tell us a little about your service desk and we&apos;ll walk you through OpsLifter&apos;s AI with the issues your team handles most. Prefer email? Write to <a href={mailto()}>{site.contactEmail}</a>.</>} />
         <div className="contact-card"><DemoForm contactPage /></div>
       </div>

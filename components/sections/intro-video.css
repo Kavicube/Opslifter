@@ -17,6 +17,12 @@ html[data-theme="light"] .iv-bg{background-image:none}
   .intro-top .iv-copy{padding-top:calc(min(100vw,600px) * .70);padding-bottom:32px}
   .intro-top .iv-copy .eyebrow{margin-top:0}
 }
+/* tablets (600-1023px): a smaller hub (460px instead of 600px) so the headline sits higher on the screen,
+   and the copy starts below the whole hub so the flying ticket chips never sit on the eyebrow line */
+@media (min-width:600px) and (max-width:1023px){
+  .iv-bg{width:460px;height:calc(460px * .74)}
+  .intro-top .iv-copy{padding-top:calc(460px * .74 + 12px)}
+}
 
 /* desktop: wide clip fills the band; copy on the left half */
 @media (min-width:1024px){

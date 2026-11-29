@@ -13,7 +13,7 @@ export default function DemosPage() {
   return (
     <section className="section soft">
       <div className="wrap">
-        <SectionHead eyebrow="Product demos" title="Every OpsLifter demo," accent="one link each."
+        <SectionHead as="h1" eyebrow="Product demos" title="Every OpsLifter demo," accent="one link each."
           intro="Play any demo here, or copy a link to share exactly the demo you need." />
         <div className="grid g3 demo-grid">{videos.map((v) => <DemoCard key={v.slug} video={v} />)}</div>
       </div>

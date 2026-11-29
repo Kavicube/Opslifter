@@ -71,14 +71,23 @@ export default function Header() {
     let io;
     const build = () => {
       io?.disconnect();
+      io = undefined;
       const h = window.innerHeight;
-      const top = Math.min(h - 8, Math.round(h * 0.45) + SPY_EARLY);
+      // A hidden tab, prerender or link preview can report a 0px (or tiny) viewport. A negative margin
+      // ("--8px") makes IntersectionObserver throw, which used to blank the whole page. Skip until the
+      // window has a real size; the resize listener below builds the observer once it does.
+      if (!(h >= 50)) return;
+      const top = Math.max(0, Math.min(h - 8, Math.round(h * 0.45) + SPY_EARLY));
       const bottom = Math.max(0, h - top - Math.round(h * 0.05));
       const seen = new Map();
-      io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
-        setActive(ids.find((id) => seen.get(id)) || null);
-      }, { rootMargin: `-${top}px 0px -${bottom}px 0px` });
+      try {
+        io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+          setActive(ids.find((id) => seen.get(id)) || null);
+        }, { rootMargin: `-${top}px 0px -${bottom}px 0px` });
+      } catch {
+        return; // the menu highlight is a nice-to-have: never let it break the page
+      }
       els.forEach((el) => io.observe(el));
     };
     build();

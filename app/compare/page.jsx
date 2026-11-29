@@ -19,7 +19,7 @@ export default function CompareHub() {
     <section className="section cmp-hub">
       <div className="wrap">
         {!compare.published && <p className="draft-flag">Draft for review · not published</p>}
-        <SectionHead eyebrow="Compare" title="How OpsLifter" accent="stacks up."
+        <SectionHead as="h1" eyebrow="Compare" title="How OpsLifter" accent="stacks up."
           intro="OpsLifter next to the tools IT teams ask us about, in one table. Based on public information; tell us if something changed." />
         <CompareMatrix />
         <h2 className="cmp-sub">Read the full comparison</h2>
