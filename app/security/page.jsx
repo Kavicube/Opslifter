@@ -23,7 +23,7 @@ export default function SecurityPage() {
   return (
     <section className="section">
       <div className="wrap">
-        <SectionHead eyebrow="Security" title="Your data, your rules." accent="Every change approved."
+        <SectionHead as="h1" eyebrow="Security" title="Your data, your rules." accent="Every change approved."
           intro="How OpsLifter keeps people, data and changes in ServiceNow safe." />
         <div className="grid g4">
           {ITEMS.map(([icon, t, d]) => (

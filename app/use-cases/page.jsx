@@ -12,7 +12,7 @@ export default function UseCasesPage() {
   return (
     <>
       <section className="page-head"><div className="wrap">
-        <SectionHead eyebrow="Use cases" title="AI for ServiceNow ITSM," accent="first message to resolved."
+        <SectionHead as="h1" eyebrow="Use cases" title="AI for ServiceNow ITSM," accent="first message to resolved."
           intro="Four things OpsLifter does for employees and fulfillers. Each links to the moment in the demo where you can see it." />
       </div></section>
       <UseCases withHead={false} />
