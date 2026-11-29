@@ -1,7 +1,6 @@
 // Pick your role: each persona links to the demo or section made for it (play icon on demo links;
 // video lengths are not shown here, removed on request; they still show on the demo thumbnails).
 import Link from 'next/link';
-import SectionHead from '../SectionHead';
 import { Icon, ArrowIcon, PlayIcon } from '../Icons';
 import { getVideo } from '@/lib/content';
 
@@ -17,7 +16,7 @@ export default function WhoWeServe() {
   return (
     <section className="section" id="who-we-serve">
       <div className="wrap">
-        <SectionHead eyebrow="Who it's for" title="Pick your" accent="role." />
+        {/* No heading here: the /who-its-for/ page title (PageHead) introduces this section. */}
         <div className="grid g4">
           {ROLES.map(([icon, kicker, title, text, label, target]) => {
             const video = target.startsWith('/') ? null : getVideo(target);
