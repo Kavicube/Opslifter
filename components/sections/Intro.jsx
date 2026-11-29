@@ -1,4 +1,4 @@
-// First screen: says what OpsLifter is in one line, over a moving background (HeroVideo: tickets fly
+// First screen: says what OpsLifter is in one line, over a moving background (HeroCanvas, drawn live: tickets fly
 // into the OpsLifter hub and leave fixed), then 3 steps (Ask → AI fixes → Person approves),
 // then a thin strip with the 3 pilot numbers. Layout of the video band: ./intro-video.css
 // The live, clickable demo (Hero.jsx) follows right below it.
@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { PlayIcon, ArrowIcon, Icon } from '../Icons';
 import { proof } from '@/lib/content';
 import { PartnerBadge, ClientLogos } from '../Proof';
-import HeroVideo from './HeroVideo';
+import HeroCanvas from './HeroCanvas';
 import './intro-video.css';
 
 // Thin proof strip under the first screen: the pilot numbers from data/proof.json (hidden while empty).
@@ -22,7 +22,7 @@ export default function Intro() {
   return (
     <section className="intro-top" id="top">
       <div className="iv-band">
-      <HeroVideo />
+      <HeroCanvas />
       <div className="wrap iv-copy">
         <p className="eyebrow">AI assistant for ServiceNow</p>
         <h1>Describe it.<br /><span className="accent">Get it sorted.</span></h1>
