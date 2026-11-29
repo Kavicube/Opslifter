@@ -18,9 +18,9 @@ export default function Pricing() {
         <div className="pc-grid">
           <div className="pc-card">
             <p className="pc-name"><Icon name="flag" size={20} />4-week pilot</p>
-            {/* TODO(content): set pilot.price in data/pricing.json (e.g. "$X fixed fee"). Shows "4 weeks" while empty. */}
-            <p className="pc-price">{pilot?.price || '4 weeks'}</p>
-            <p className="pc-per">one service area · real tickets</p>
+            {/* TODO(content): set pilot.price in data/pricing.json (e.g. "$X fixed fee"). Shows "Price on request" (smaller) while empty. */}
+            {pilot?.price ? <p className="pc-price">{pilot.price}</p> : <p className="pc-price pc-ask">Price on request</p>}
+            <p className="pc-per">4 weeks · one service area · real tickets</p>
             <p className="pc-sum">See your own results before you buy.</p>
             <a className="btn btn-line" href="/contact/?plan=pilot" data-demo data-cta="pricing_pilot">Start a pilot</a>
           </div>

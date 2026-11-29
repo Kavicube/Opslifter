@@ -12,7 +12,7 @@ export default function Overview() {
   return (
     <section className="section" id="how-it-works">
       <div className="wrap">
-        <SectionHead eyebrow="How it works" title="3 steps." accent="1 approval."
+        <SectionHead eyebrow="Step by step" title="3 steps." accent="1 approval."
           intro="OpsLifter sits on top of the ServiceNow you already run and takes an IT issue from the first message to resolved." />
         <ol className="how">
           {STEPS.map((s, i) => (
