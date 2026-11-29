@@ -24,7 +24,7 @@ export default function Calculator() {
   return (
     <section className="section calc-sec" id="savings">
       <div className="wrap">
-        <div className="section-head center">
+        <div className="section-head">
           <p className="eyebrow">{d.eyebrow}</p>
           <h2>{d.title} <span className="accent">{d.accent}</span></h2>
           <p className="intro">{d.intro}</p>

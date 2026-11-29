@@ -8,7 +8,7 @@ export default function Explore() {
   return (
     <section className="section explore-sec" id="explore">
       <div className="wrap">
-        <div className="section-head center">
+        <div className="section-head">
           <p className="eyebrow">Want more?</p>
           <h2>Pick a topic. <span className="accent">Read more.</span></h2>
           <p className="intro">Each one opens its own short page.</p>

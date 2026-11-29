@@ -1,0 +1,93 @@
+/* "Before → After" timeline (BeforeAfter.jsx). Prefix bt- so the older .ba-* rules in globals.css don't apply.
+   Desktop: who-column (230px) + track. Phones: stacked; the numbered list carries the labels. */
+.bt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.bt-key{list-style:none;margin:0 0 var(--head-gap);padding:0;display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.bt-key li{display:flex;align-items:center;gap:8px}
+.bt-k{display:inline-block;width:20px;height:12px;border-radius:3px}
+.bt-k.wait,.bt-seg.wait{background:repeating-linear-gradient(135deg,var(--danger-bg) 0 6px,transparent 6px 12px),var(--surface-3);border:1px solid var(--danger-line)}
+.bt-k.work,.bt-seg.work{background:var(--info-bg);border:1px solid var(--info-line)}
+.bt-k.ops,.bt-sliver{background:var(--accent)}
+
+.bt-board{background:var(--surface-2);border:1px solid var(--border);border-radius:24px;padding:28px}
+.bt-lane{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+.bt-lane + .bt-lane{margin-top:28px;padding-top:28px;border-top:1px solid var(--border)}
+.bt-who{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center}
+.bt-who b{display:block;font-size:16px}
+.bt-who span{font-size:13px;color:var(--muted)}
+.bt-av{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.old .bt-av{background:var(--danger-bg);color:var(--danger)}
+.new .bt-av{background:var(--accent);color:var(--on-accent)}
+.bt-sum{grid-column:2;font-family:var(--head);font-size:22px!important;letter-spacing:-.03em}
+.old .bt-sum{color:var(--danger)}
+.new .bt-sum{color:var(--accent-text)}
+
+.bt-main{min-width:0}
+.bt-scale{position:relative;height:18px;margin:0 0 6px}
+.bt-scale span{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bt-scale span:first-child{transform:none}.bt-scale span:last-child{transform:translateX(-100%)}
+.bt-track{position:relative;height:44px;border-radius:10px;background:repeating-linear-gradient(90deg,var(--border) 0 1px,transparent 1px calc(100% / 3)),var(--surface);border:1px solid var(--border)}
+.bt-seg{position:absolute;top:5px;bottom:5px;border-radius:7px;transform-origin:left center;display:flex;align-items:center;justify-content:center;min-width:6px}
+.bt-in{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--danger);white-space:nowrap;overflow:hidden;padding:0 10px}
+.bt-in b{font-weight:800}
+.bt-num{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;background:var(--text);color:var(--surface-2)}
+.bt-seg .bt-num{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%)}
+.bt-seg .bt-num::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:9px;background:var(--text);opacity:.5}
+.bt-track{margin-top:30px}
+.bt-end{position:absolute;top:50%;transform:translate(8px,-50%);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--danger);white-space:nowrap}
+
+.bt-steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bt-steps li{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;font-size:13.5px;border:1px solid var(--border);background:var(--surface)}
+.bt-steps li.wait{border-color:var(--danger-line);background:var(--danger-bg)}
+.bt-steps li.work{border-color:var(--info-line);background:var(--info-bg)}
+.bt-steps li.end{color:var(--danger);font-weight:700;border-color:var(--danger-line)}
+.bt-steps b{font-weight:800}
+
+/* after: 3 min = 0.07% of the calendar, so a thin sliver at the start, with the zoom card hanging from it */
+.new .bt-track{margin-top:6px}
+.bt-sliver{position:absolute;left:4px;top:5px;bottom:5px;width:4px;border-radius:2px;transform-origin:left center}
+.bt-sliver-lbl{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--accent-text);white-space:nowrap}
+.bt-zoom{position:relative;margin-top:16px;border:1.5px solid var(--accent-line);border-radius:16px;background:var(--surface);padding:14px 16px 16px}
+.bt-zoom::before{content:"";position:absolute;left:5px;bottom:100%;height:17px;border-left:2px dashed var(--accent)} /* ties the card to the sliver */
+.bt-zoom-h{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.bt-zoom ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.bt-zoom li{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+.bt-zoom li:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.bt-zoom li svg{color:var(--accent)}
+.bt-zoom .t{font-size:14px;font-weight:600}
+.bt-zoom b{align-self:flex-start;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--success-bg);color:var(--success)}
+
+.bt-totals{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.bt-tot{display:flex;align-items:center;gap:18px;border-radius:20px;padding:20px 24px}
+.bt-tot b{display:block;font-family:var(--head);font-weight:800;font-size:48px;letter-spacing:-.04em;line-height:1}
+.bt-tot span{color:var(--muted);font-size:15px}
+.bt-tot.old{background:var(--danger-bg);border:1px solid var(--danger-line)}
+.bt-tot.old svg,.bt-tot.old b{color:var(--danger)}
+.bt-tot.new{background:linear-gradient(90deg,var(--accent-soft),transparent);border:1px solid var(--accent-line)}
+.bt-tot.new svg,.bt-tot.new b{color:var(--accent-text)}
+
+/* grow-in animation */
+.bt.anim .bt-seg,.bt.anim .bt-sliver{transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bt.anim .bt-end,.bt.anim .bt-zoom,.bt.anim .bt-sliver-lbl{opacity:0;transition:opacity .5s ease 1.2s,transform .5s ease 1.2s}
+.bt.anim .bt-zoom{transform:translateY(8px)}
+.bt.anim.in .bt-seg,.bt.anim.in .bt-sliver{transform:scaleX(1)}
+.bt.anim.in .bt-end,.bt.anim.in .bt-zoom,.bt.anim.in .bt-sliver-lbl{opacity:1;transform:none}
+
+@media (max-width:1023px){
+  .bt-head{flex-direction:column;align-items:flex-start;gap:0}
+  .bt-lane{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bt-who{grid-template-columns:44px minmax(0,1fr) auto}
+  .bt-sum{grid-column:3;grid-row:1}
+  .bt-totals{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media (max-width:639px){
+  .bt-board{padding:18px 16px;border-radius:18px}
+  .bt-key{gap:12px;font-size:12.5px;flex-wrap:wrap}
+  .bt-seg .bt-num{display:none}          /* too close together on a phone: the list below carries the numbers */
+  .bt-track{margin-top:6px}
+  .bt-in{font-size:12px;padding:0 6px}.bt-in svg,.bt-in .l{display:none}
+  .bt-end span{display:none}             /* "Fixed Wed 11:40" is the last item in the list */
+  .bt-steps li{font-size:12.5px;padding:6px 10px 6px 6px}
+  .bt-zoom ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .bt-zoom li:not(:last-child)::after{content:none}
+  .bt-tot b{font-size:38px}
+}

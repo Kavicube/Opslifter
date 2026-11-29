@@ -1,39 +1,36 @@
 {
-  "_howTo": "The 'Before → After' timeline section (components/sections/BeforeAfter.jsx). Segment start/width are % of the 3-day calendar (Mon 9:00 → Thu 9:00 = 100%). type: 'wait' (striped) or 'work' (grey). Icons are names from components/Icons.jsx.",
+  "_howTo": "The 'Before → After' timeline (components/sections/BeforeAfter.jsx, styles in before-after.css). The track is a 3-day calendar, Mon 9:00 → Thu 9:00 = 100%, drawn to scale: 1 hour = 1.39%. start/width are % of that. type: 'wait' (striped red) or 'work' (blue). Icons are names from components/Icons.jsx.",
   "_TODO": "SAMPLE STORY written by Claude (Emma, VPN, 2 days → 3 min). Replace with a real pilot story and real times before publishing.",
   "eyebrow": "Before → After",
   "title": "Same VPN request.",
   "accent": "Two timelines.",
-  "intro": "Striped = waiting. Orange = OpsLifter. Drawn to scale.",
-  "days": [["Mon", "9:00 am"], ["Tue", "9:00 am"], ["Wed", "9:00 am"]],
-  "person": "E",
+  "intro": "Both drawn to scale on the same 3-day calendar.",
+  "days": ["Mon", "Tue", "Wed", "Thu"],
   "before": {
     "label": "Before",
     "sub": "Email + ticket queue",
-    "end": "Wed 11:40",
-    "endAt": 76.5,
     "total": "2 days",
     "facts": "4 people · 3 emails · 1 re-route",
+    "end": "Fixed Wed 11:40",
+    "endAt": 70.4,
     "segments": [
-      { "start": 0, "width": 1.6, "type": "work", "icon": "mail", "label": "", "time": "" },
-      { "start": 1.9, "width": 14, "type": "wait", "icon": "hourglass", "label": "In queue", "time": "4 h" },
-      { "start": 16.2, "width": 10, "type": "work", "icon": "route", "label": "Re-route", "time": "1 h" },
-      { "start": 26.5, "width": 35.5, "type": "wait", "icon": "hourglass", "label": "Waiting on Network team", "time": "1 day" },
-      { "start": 62.3, "width": 9, "type": "work", "icon": "wrench", "label": "Fix found", "time": "2 h" },
-      { "start": 71.6, "width": 3.4, "type": "work", "icon": "reply", "label": "", "time": "" }
+      { "start": 0, "width": 5.6, "type": "wait", "icon": "hourglass", "label": "Emma emails · waits in queue", "time": "4 h" },
+      { "start": 5.6, "width": 1.4, "type": "work", "icon": "route", "label": "Sent to the wrong team, re-routed", "time": "1 h" },
+      { "start": 6.9, "width": 60.7, "type": "wait", "icon": "hourglass", "label": "Waiting on the Network team", "time": "~2 days", "inline": true },
+      { "start": 67.6, "width": 2.8, "type": "work", "icon": "wrench", "label": "Engineer finds the fix", "time": "2 h" }
     ]
   },
   "after": {
     "label": "With OpsLifter",
     "sub": "Chat in Teams",
-    "window": "Mon 9:02 → 9:05",
     "total": "3 min",
     "facts": "1 chat · 1 approval · fully logged",
+    "window": "Mon 9:02 → 9:05",
     "steps": [
       { "icon": "chat", "label": "Emma asks in Teams", "time": "0 s" },
       { "icon": "sparkles", "label": "AI finds the fix", "time": "10 s" },
-      { "icon": "userCheck", "label": "Mark approves", "time": "2 min" },
-      { "icon": "checkCircle", "label": "Access back", "time": "30 s" }
+      { "icon": "userCheck", "label": "Frank approves", "time": "2 min" },
+      { "icon": "checkCircle", "label": "VPN works again", "time": "30 s" }
     ]
   }
 }

@@ -12,9 +12,9 @@ html[data-theme="light"] .iv-bg{background-image:none}
 
 /* phones + tablets: tall clip, max 600px wide, centred; copy starts under the hub */
 @media (max-width:1023px){
-  .iv-bg{left:50%;right:auto;width:min(100%,600px);transform:translateX(-50%);height:calc(min(100vw,600px) * 1.25);inset-block-end:auto}
+  .iv-bg{left:50%;right:auto;width:min(100%,600px);transform:translateX(-50%);height:calc(min(100vw,600px) * .74);inset-block-end:auto}
   .iv-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 8%,transparent 92%,var(--bg))}
-  .intro-top .iv-copy{padding-top:calc(min(100vw,600px) * .80);padding-bottom:32px}
+  .intro-top .iv-copy{padding-top:calc(min(100vw,600px) * .70);padding-bottom:32px}
   .intro-top .iv-copy .eyebrow{margin-top:0}
 }
 
@@ -28,7 +28,7 @@ html[data-theme="light"] .iv-bg{background-image:none}
   .intro-top .iv-copy h1{font-size:clamp(48px,5.2vw,80px)}
   .intro-top .iv-copy .intro-sub{font-size:clamp(17px,1.45vw,21px)}
   .intro-top .iv-copy .btns,.intro-top .iv-copy .intro-chips{justify-content:flex-start}
-  .intro-top .iv-rest .intro-steps{margin-top:48px}
+  .intro-top .iv-rest .intro-steps{margin-top:48px;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))} /* full width, like the sections below */
 }
 .intro-top .iv-rest{display:flex;flex-direction:column;align-items:center}
 .intro-top .iv-rest .intro-steps{margin-top:16px}

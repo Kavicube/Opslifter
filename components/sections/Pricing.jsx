@@ -10,7 +10,7 @@ export default function Pricing() {
   return (
     <section className="section price-sec" id="pricing">
       <div className="wrap">
-        <div className="section-head center">
+        <div className="section-head">
           <p className="eyebrow">Price</p>
           <h2>Pay once. <span className="accent">Own the code.</span></h2>
           <p className="intro">One-time setup. Start small with a 4-week pilot.</p>
