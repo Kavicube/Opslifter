@@ -25,7 +25,7 @@
     },
     {
       "icon": "headset",
-      "value": "~500h",
+      "value": "~1,200h",
       "placeholder": "XXh",
       "label": "service-desk hours saved per month",
       "short": "hours saved / month"
@@ -40,9 +40,9 @@
     "height": 36
   },
   "servicenowLogo": null,
-  "pilotNote": "Results from a 4-week pilot at a US Pharma service desk, Oct–Nov 2026, ~600 incidents/month. Your results will vary.",
+  "pilotNote": "Results from a 4-week pilot at a US Pharma service desk, Oct–Nov 2026, ~6,000 tickets/month. Hours saved assume ~20 min of work per ticket. Your results will vary.",
   "pilotSnapshot": {
     "title": "Pilot snapshot · US Pharma service desk",
-    "text": "In a 4-week pilot (Oct–Nov 2026, ~600 incidents a month), OpsLifter deflected 48% of tickets through AI self-help, cut mean time to resolve by 30%, and saved the service desk about 500 hours a month."
+    "text": "In a 4-week pilot (Oct–Nov 2026, ~6,000 tickets a month), OpsLifter deflected 48% of tickets through AI self-help, cut mean time to resolve by 30%, and saved the service desk about 1,200 hours a month."
   }
 }
