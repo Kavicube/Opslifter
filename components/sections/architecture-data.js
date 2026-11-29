@@ -48,11 +48,13 @@ export const COLUMNS = [
   },
 ];
 
-// Model logos: public/brand/ai/*.svg (Simple Icons, CC0). Trademarks of Google, Anthropic and OpenAI.
+// Model logos: public/brand/ai/*.svg (Simple Icons, CC0). Trademarks of Google, Anthropic and OpenAI. Bedrock and Azure AI reuse the cloud logos below.
 export const MODELS = [
   { m: 'gemini', label: 'Google Gemini', logo: '/brand/ai/gemini.svg' },
   { m: 'claude', label: 'Anthropic Claude', logo: '/brand/ai/claude.svg' },
   { m: 'gpt', label: 'OpenAI GPT', logo: '/brand/ai/openai.svg' },
+  { m: 'bedrock', label: 'Amazon Bedrock', logo: '/brand/cloud/aws.svg' },
+  { m: 'azure', label: 'Azure AI', logo: '/brand/cloud/azure.svg' },
   { m: 'priv', label: 'Private / open models', icon: 'server' },
 ];
 

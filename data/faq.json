@@ -17,11 +17,11 @@
   ],
   [
     "Which AI model does OpsLifter use?",
-    "Google Gemini by default. The Platform Owner can switch to another supported model, such as Anthropic Claude, OpenAI GPT or a self-hosted model, for the whole instance or per department, by configuration, not code. A Master Agent routes each request to a specialist agent."
+    "Google Gemini by default. The Platform Owner can switch to another supported model, such as Anthropic Claude, OpenAI GPT, Amazon Bedrock, Azure AI or a self-hosted model, for the whole instance or per department, by configuration, not code. A Master Agent routes each request to a specialist agent."
   ],
   [
     "Is our data used to train AI models?",
-    "Not by the major AI providers' business services. Under their published terms, the paid Gemini API and Vertex AI (Google), the Anthropic API and the OpenAI API don't use your prompts or outputs to train their models by default. With a self-hosted model, your data never leaves your environment."
+    "Not by the major AI providers' business services. Under their published terms, the paid Gemini API and Vertex AI (Google), the Anthropic API, the OpenAI API, Amazon Bedrock and Azure AI don't use your prompts or outputs to train their models by default. With a self-hosted model, your data never leaves your environment."
   ],
   [
     "Where do the AI's answers come from?",

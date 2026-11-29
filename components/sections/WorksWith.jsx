@@ -17,7 +17,9 @@ function Mark({ it }) {
 // Phones (screen < 1024px): the same tools as logos circling the hub ("orbit"), with 4 small group cards below.
 // Positions are worked out here: first ring of 7, outer ring with the rest.
 function Orbit() {
-  const items = d.groups.flatMap((g) => g.items);
+  // one circle per logo: Amazon Bedrock / Azure AI share the AWS / Azure logo, so they are not repeated here
+  const seen = new Set();
+  const items = d.groups.flatMap((g) => g.items).filter((it) => { const k = it.logo || it.name; if (seen.has(k)) return false; seen.add(k); return true; });
   const inner = items.slice(0, 7), outer = items.slice(7);
   const place = (list, r, turn) => list.map((it, k) => {
     const a = -Math.PI / 2 + (2 * Math.PI * k) / list.length + turn;

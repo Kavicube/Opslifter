@@ -28,6 +28,8 @@
       { "name": "Google Gemini", "logo": "/brand/ai/gemini.svg", "tag": "Default" },
       { "name": "Anthropic Claude", "logo": "/brand/ai/claude.svg" },
       { "name": "OpenAI GPT", "logo": "/brand/ai/openai.svg" },
+      { "name": "Amazon Bedrock", "logo": "/brand/cloud/aws.svg" },
+      { "name": "Azure AI", "logo": "/brand/cloud/azure.svg" },
       { "name": "Self-hosted model", "icon": "cog", "color": "#5b6478" }
     ] }
   ]
