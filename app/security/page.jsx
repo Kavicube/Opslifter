@@ -16,7 +16,7 @@ const ITEMS = [
   ['check', 'Human approval', 'Every change is drafted, shown with what was found and why, and applied only after a person approves it.'],
   ['list', 'Audit log', 'Chats, approvals and every change are logged.'],
   ['undo', 'Undo', 'Every change made through OpsLifter is listed with undo.'],
-  ['layers', 'Model-agnostic', 'Use Google Gemini, Anthropic Claude, OpenAI GPT or a private model. Switch by configuration, not code.'],
+  ['layers', 'Model-agnostic', 'Use Google Gemini, Anthropic Claude, OpenAI GPT, Amazon Bedrock, Azure AI or a private model. Switch by configuration, not code.'],
 ];
 
 export default function SecurityPage() {

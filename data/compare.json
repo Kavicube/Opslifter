@@ -57,7 +57,7 @@
         ],
         [
           "Run it where you want",
-          "AWS, Azure, GCP or on-prem. Pick Gemini, Claude, GPT or a private model."
+          "AWS, Azure, GCP or on-prem. Pick Gemini, Claude, GPT, Amazon Bedrock, Azure AI or a private model."
         ],
         [
           "One-time setup, yours to keep",

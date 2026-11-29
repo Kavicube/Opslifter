@@ -10,7 +10,7 @@
     { "icon": "cloud", "label": "Where it runs", "cells": ["Your AWS account", "Your Azure subscription", "Your Google Cloud project", "Your data centre: virtual machines or Kubernetes"] },
     { "icon": "users", "label": "Who runs it", "all": "Your team, or CubeSimple as a managed service" },
     { "icon": "db", "label": "Your ServiceNow data", "all": "Stays in ServiceNow. OpsLifter reads and writes through the API, with your roles" },
-    { "icon": "sparkles", "label": "AI model", "cells": ["Any: Gemini (default), Claude, OpenAI or self-hosted", "Any: Gemini (default), Claude, OpenAI or self-hosted", "Any: Gemini (default), Claude, OpenAI or self-hosted", "Any: a self-hosted model, or a cloud model if your policy allows"] },
+    { "icon": "sparkles", "label": "AI model", "cells": ["Any: Gemini (default), Claude, OpenAI, Amazon Bedrock or self-hosted", "Any: Gemini (default), Claude, OpenAI, Azure AI or self-hosted", "Any: Gemini (default), Claude, OpenAI or self-hosted", "Any: a self-hosted model, or a cloud model if your policy allows"] },
     { "icon": "mask", "label": "Data leaving your network", "cells": ["Only masked text, to the AI model you pick", "Only masked text, to the AI model you pick", "Only masked text, to the AI model you pick", "None, with a self-hosted model"] },
     { "icon": "lock", "label": "Sign-in", "all": "Your company single sign-on (SSO)" },
     { "icon": "wallet", "label": "One-time setup", "cells": ["$75K", "$75K", "$75K", "$95K"] },

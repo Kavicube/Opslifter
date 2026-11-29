@@ -13,12 +13,14 @@ const MODELS = [
   [{ logo: '/brand/ai/gemini.svg' }, 'Google Gemini (default)'],
   [{ logo: '/brand/ai/claude.svg' }, 'Anthropic Claude'],
   [{ logo: '/brand/ai/openai.svg' }, 'OpenAI GPT'],
+  [{ logo: '/brand/cloud/aws.svg' }, 'Amazon Bedrock'],
+  [{ logo: '/brand/cloud/azure.svg' }, 'Azure AI'],
   ['server', 'Self-hosted / on-prem model'],
 ];
 const CARDS = [
   ['route', 'Pick per use case', 'Use one model for self-help, another for ticket drafting or SOP runs.'],
   ['key', 'Bring your own key', 'Plug in the AI contract you already have.'],
-  ['cloud', 'Data rules stay yours', 'Choose the cloud, region and tenant. The business APIs of Google, Anthropic and OpenAI don’t train on your data by default.'],
+  ['cloud', 'Data rules stay yours', 'Choose the cloud, region and tenant. The business AI services of Google, Anthropic, OpenAI, AWS and Microsoft don’t train on your data by default.'],
   ['shield', 'Same guardrails', 'Whatever model you pick, every change is approved, logged and undoable.'],
 ];
 const DOES = ['Pick the LLM', 'Set approval rules by role', 'Curate the SOP library', 'Turn departments on', 'Connect Teams / Slack', 'See results: resolved by AI, time saved', 'Audit and undo log'];
