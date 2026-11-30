@@ -4,7 +4,7 @@ const STEPS = [
   ['Discover', 'Map your ServiceNow landscape and ITSM/ITOM pain points; pick high-impact use cases.'],
   ['Deploy', 'OpsLifter in your environment (AWS, Azure, GCP or on-prem) with PII masking and role-based access from day one.'],
   ['Activate', '25 ready-made AI agents tuned to your workflows; every change reviewed and approved before it’s applied.'],
-  ['Go Live', 'Start with a 4-week pilot, measure results, scale across teams.'],
+  ['Go Live', 'Pilot in weeks 1–4 on one service area. Phase 1 live by week 8, fully live by week 12.'],
   ['Own It', 'Developer training and full code ownership; add modules and integrations as you grow.'],
 ];
 

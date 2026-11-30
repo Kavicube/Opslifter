@@ -13,7 +13,7 @@ const ROWS = [
   ['Spots a duplicate open ticket and adds a note', 0, 0, 2],
   ['Ranks the right SOP, with the reason', 0, 0, 2],
   ['Runs the SOP step by step, waits for a person', 0, 1, 2],
-  ['Every AI change approved by a person, with undo', 0, 1, 2],
+  ['Every AI change approved by a person, with undo for record changes', 0, 1, 2],
   ['Native ServiceNow scoped app, on-prem option', 0, 0, 2],
 ];
 const MARK = { 2: ['check', 'Yes', 'y'], 1: ['minus', 'Partly', 'p'], 0: ['x', 'No', 'n'] };

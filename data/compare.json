@@ -8,7 +8,7 @@
     "Picks + ranks the right SOP / runbook, with reason",
     "Runs SOP step by step, waits for a person",
     "Every AI change approved by a person",
-    "Undo for every AI change",
+    "Undo for every AI record change",
     "On-premises hosting option",
     "Choice of AI model (LLM)",
     "Microsoft Teams / Slack",
@@ -64,7 +64,7 @@
           "No per-user AI meter. Full code ownership and developer training."
         ],
         [
-          "Approve every change, undo any",
+          "Approve every change, undo any record change",
           "Each AI change waits for a person, is logged, and can be rolled back."
         ]
       ],
@@ -102,7 +102,7 @@
           "Investigates the ticket, ranks the right SOP and runs it step by step."
         ],
         [
-          "Approval + undo on every change",
+          "Approval on every change, undo on every record change",
           "Nothing changes in ServiceNow without an OK, and any change can be rolled back."
         ],
         [
@@ -145,7 +145,7 @@
         ],
         [
           "Human-approved AI",
-          "Every change drafted by AI, approved by a person, with undo."
+          "Every change drafted by AI, approved by a person, with undo for record changes."
         ],
         [
           "Value in weeks",
@@ -347,7 +347,16 @@
     ],
     "moveworks": [
       "https://www.moveworks.com/us/en/faq (27 Nov 2026): model-agnostic, multi-LLM; Moveworks picks the model per task (customer choice limited; own LLM only via custom integration per developer.moveworks.com)"
+    ],
+    "servicenow-now-assist": [
+      "https://www.servicenow.com/docs (Now Assist for ITSM, 30 Nov 2026): needs ITSM Pro Plus / Enterprise Plus; models: Now LLM, Azure OpenAI, Google Gemini, Anthropic Claude on AWS"
+    ],
+    "aisera": [
+      "https://aisera.com/comparisons/aisera-vs-moveworks (30 Nov 2026): own LLM or bring your own; deploys on AWS, Azure, GCP, VPC, hybrid or on-prem"
+    ],
+    "build-vs-buy": [
+      "CubeSimple delivery experience (no public source)"
     ]
   },
-  "checkedOn": "27 Nov 2026"
+  "checkedOn": "27–30 Nov 2026"
 }

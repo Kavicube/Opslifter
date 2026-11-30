@@ -55,6 +55,15 @@ export default async function ComparePage({ params }) {
               </tbody>
             </table>
           </div>
+          {(compare.sources?.[p.slug] || []).length > 0 && (
+            <div className="cmp-src">
+              <p><b>Sources</b> · checked {compare.checkedOn}</p>
+              <ul>{compare.sources[p.slug].map((t) => {
+                const m = t.match(/^(https?:\/\/\S+)\s*(.*)$/);
+                return <li key={t}>{m ? <><a href={m[1]} target="_blank" rel="noopener nofollow">{m[1].replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</a> {m[2]}</> : t}</li>;
+              })}</ul>
+            </div>
+          )}
           <p className="cmp-foot">Based on public information as of {compare.asOf}. Product names are trademarks of their owners. Spot something out of date? Tell us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
         </div>
       </section>

@@ -5,7 +5,7 @@ const PILLARS = [
   ['layers', 'Native to ServiceNow', 'Inside your Employee Center and service desk. No new tool.'],
   ['book', 'Learns your own fixes', 'Answers from your resolved incidents and approved SOPs.'],
   ['route', 'One AI, both sides', 'Employee reports, fulfiller resolves. No lost context.'],
-  ['shield', 'You approve every change', 'Nothing changes without your OK. Every change has undo.'],
+  ['shield', 'You approve every change', 'Nothing changes without your OK. Every record change has undo.'],
 ];
 
 export default function Pillars() {
