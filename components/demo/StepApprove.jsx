@@ -31,7 +31,7 @@ export default function StepApprove({ s, update, restart }) {
       <div className="ix-final" role="status">
         <span className={`big ${ok ? 'ok' : 'no'}`}><Icon name={ok ? 'check' : 'x'} size={26} stroke={2.6} /></span>
         <h4>{ok ? `${INCIDENT} resolved` : 'Change rejected'}</h4>
-        <p>{ok ? `Token seed reset, notes written and ${USER.name} notified by ${s.notify}. Every change is logged with undo.` : 'Nothing changed in ServiceNow. The incident stays open with the AI’s findings attached.'}</p>
+        <p>{ok ? `Token seed reset, notes written and ${USER.name} notified by ${s.notify}. Every change is logged; record changes can be undone.` : 'Nothing changed in ServiceNow. The incident stays open with the AI’s findings attached.'}</p>
         <div className="ix-stats">
           {ok ? <><div><b>1</b><span>approval</span></div><div><b>4</b><span>changes, all with undo</span></div><div><b>0</b><span>hand-offs</span></div></> : <><div><b>0</b><span>changes made</span></div><div><b>Open</b><span>incident state</span></div></>}
         </div>

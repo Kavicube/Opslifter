@@ -13,7 +13,7 @@ export default function Pricing() {
         <div className="section-head">
           <p className="eyebrow">Price</p>
           <h2>Pay once. <span className="accent">Own the code.</span></h2>
-          <p className="intro">One-time setup. Start small with a 4-week pilot.</p>
+          <p className="intro">One-time setup. Start small with a 4-week pilot. Running costs (AI model fees and hosting) are paid monthly to your cloud and AI provider.</p>
         </div>
         <div className="pc-grid">
           <div className="pc-card">

@@ -5,7 +5,7 @@
   ],
   [
     "Can the AI change things on its own?",
-    "No. OpsLifter drafts every change and explains what it found and why. Nothing changes in ServiceNow until a person approves it, and every change can be undone."
+    "No. OpsLifter drafts every change and explains what it found and why. Nothing changes in ServiceNow until a person approves it, and every record change can be undone. (Some actions, like a sent email or a password reset, can't be undone, so they always need approval first.)"
   ],
   [
     "Is our data secure?",
@@ -29,7 +29,7 @@
   ],
   [
     "How long does it take to go live?",
-    "From kickoff to value in weeks. We map your ServiceNow and pain points, deploy OpsLifter in your environment and tune the ready-made agents to your workflows. Then a 4-week pilot on one service area shows the results before you scale across teams."
+    "Weeks 1–4: a pilot on one service area, with real tickets. By week 8: phase 1 live. By week 12: fully live across your teams. We map your ServiceNow first, deploy OpsLifter in your environment and tune the ready-made agents to your workflows."
   ],
   [
     "What does OpsLifter cost?",

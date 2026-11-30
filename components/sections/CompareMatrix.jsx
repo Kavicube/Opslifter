@@ -69,7 +69,7 @@ export default function CompareMatrix() {
         <Link className="btn btn-line cm-more" href={`/compare/${one.slug}/`}>Full comparison with {name(one)} →</Link>
       </div>
 
-      <p className="cm-legend"><Mark v="Y" long /> <Mark v="P" long /> <Mark v="N" long /> <Mark v="Q" long /> · Based on public information as of {asOf}. Product names are trademarks of their owners.</p>
+      <p className="cm-legend"><Mark v="Y" long /> <Mark v="P" long /> <Mark v="N" long /> <Mark v="Q" long /> · Based on public information as of {asOf}; sources and check dates are listed on each vendor page. Product names are trademarks of their owners.</p>
     </div>
   );
 }

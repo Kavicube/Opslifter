@@ -33,7 +33,7 @@ export const USE_CASES = [
   {
     tab: 'Approve & undo', kicker: 'Fulfiller', title: 'Approve, resolve, undo',
     text: 'Before anything changes, the AI shows what it found, what it will change and why. You approve, and the incident is resolved with notes written.',
-    points: ['Skips steps not needed for this ticket', 'Every change listed with undo', 'Resolved in ServiceNow, notes written'],
+    points: ['Skips steps not needed for this ticket', 'Every record change listed with undo', 'Resolved in ServiceNow, notes written'],
     hotspots: [[29, 56], [89, 76], [30, 92]],
     image: '/screens/resolved.jpg', alt: 'Resolved incident with every change listed and undo', video: 'fulfiller', t: 70,
   },

@@ -4,7 +4,7 @@ import { Icon } from '@/components/Icons';
 
 export const metadata = {
   title: 'Security',
-  description: 'OpsLifter runs in your environment with SSO, role-based access, PII masking, human approval, audit logs and undo on every change.',
+  description: 'OpsLifter runs in your environment with SSO, role-based access, PII masking, human approval, audit logs and undo on every record change.',
   alternates: { canonical: '/security/' },
 };
 
@@ -15,7 +15,7 @@ const ITEMS = [
   ['mask', 'PII masking', 'Personal data is masked before any AI model sees it.'],
   ['check', 'Human approval', 'Every change is drafted, shown with what was found and why, and applied only after a person approves it.'],
   ['list', 'Audit log', 'Chats, approvals and every change are logged.'],
-  ['undo', 'Undo', 'Every change made through OpsLifter is listed with undo.'],
+  ['undo', 'Undo', 'Every change made through OpsLifter is listed. Record changes can be undone in 1 click; actions like a sent email or a password reset can\'t, so they always need approval first.'],
   ['layers', 'Model-agnostic', 'Use Google Gemini, Anthropic Claude, OpenAI GPT, Amazon Bedrock, Azure AI or a private model. Switch by configuration, not code.'],
 ];
 

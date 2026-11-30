@@ -43,7 +43,7 @@ export default function Calculator() {
                 </label>
               );
             })}
-            <p className="calc-how"><b>How we count:</b> {pct(d.aiSolved)}% of tickets solved by AI, the rest {pct(d.faster)}% faster. Hours × cost per hour × 12.</p>
+            <p className="calc-how"><b>How we count:</b> {pct(d.aiSolved)}% of issues solved by AI self-help (no ticket raised), the rest fixed {pct(d.faster)}% faster. Hours × cost per hour × 12.</p>
           </div>
           <div className="calc-out" aria-live="polite">
             <p className="calc-k">You could save</p>
@@ -51,11 +51,11 @@ export default function Calculator() {
             <p className="calc-k">a year · ~{Math.round(hours).toLocaleString('en-US')} hours a month</p>
             <div className="calc-bar" aria-hidden="true"><span style={{ width: `${aiPct}%` }} /><span /></div>
             <ul className="calc-leg">
-              <li><i className="a" />Solved by AI · {Math.round(aiHours).toLocaleString('en-US')}h</li>
+              <li><i className="a" />Solved by AI self-help · {Math.round(aiHours).toLocaleString('en-US')}h</li>
               <li><i className="b" />Faster fixes · {Math.round(fastHours).toLocaleString('en-US')}h</li>
             </ul>
             <div className="calc-kp">
-              <div><b>{payback < 1 ? '< 1' : payback.toFixed(1)} months</b><span>to pay back the ${d.setup / 1000}K setup</span></div>
+              <div><b>{payback < 1 ? '< 1' : payback.toFixed(1)} months</b><span>to pay back the ${d.setup / 1000}K setup, before running costs</span></div>
               <div><b>{people.toFixed(1)} people</b><span>of time freed each month</span></div>
             </div>
             <div className="btns">
@@ -64,7 +64,7 @@ export default function Calculator() {
             </div>
           </div>
         </div>
-        <p className="calc-note">An estimate, not a promise. Your pilot shows your real numbers.</p>
+        <p className="calc-note">An estimate, not a promise. Savings and payback are before monthly running costs (AI model fees and hosting, paid to your cloud and AI provider). <a href="/contact/" data-demo data-cta="calc_runcost">Ask us for a running-cost estimate</a> for your setup. Your pilot shows your real numbers.</p>
       </div>
     </section>
   );

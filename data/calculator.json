@@ -1,6 +1,6 @@
 {
   "_howTo": "Savings calculator (components/sections/Calculator.jsx). Change the rates here; the page does the maths live. Keep rates in line with real pilot results.",
-  "_note": "aiSolved (48%) and faster (30%) are the real US Pharma pilot rates (confirmed 28 Nov 2026). Pilot desk: ~6,000 tickets/month; at 20 min/ticket this maths gives ~1,270 h/month, shown as ~1,200h in data/proof.json. Keep both files in step.",
+  "_note": "Slider ranges narrowed 30 Nov 2026 (Adithyaa review): 1,000–20,000 tickets, 10–60 min, $25–$100/h. aiSolved (48%) and faster (30%) are the real US Pharma pilot rates (confirmed 28 Nov 2026). Pilot desk: ~6,000 tickets/month; at 20 min/ticket this maths gives ~1,270 h/month, shown as ~1,200h in data/proof.json. Keep both files in step.",
   "eyebrow": "What it is worth",
   "title": "What could OpsLifter",
   "accent": "save you?",
@@ -10,8 +10,8 @@
   "setup": 75000,
   "hoursPerPerson": 160,
   "inputs": [
-    { "key": "tickets", "label": "Tickets per month", "min": 500, "max": 10000, "step": 100, "value": 6000, "fmt": "num", "maxLabel": "10,000+" },
-    { "key": "minutes", "label": "Minutes per ticket", "min": 5, "max": 60, "step": 1, "value": 20, "fmt": "min" },
-    { "key": "rate", "label": "Cost per hour", "min": 20, "max": 100, "step": 1, "value": 40, "fmt": "usd" }
+    { "key": "tickets", "label": "Tickets per month", "min": 1000, "max": 20000, "step": 500, "value": 6000, "fmt": "num", "maxLabel": "20,000+" },
+    { "key": "minutes", "label": "Minutes per ticket", "min": 10, "max": 60, "step": 1, "value": 20, "fmt": "min" },
+    { "key": "rate", "label": "Cost per hour", "min": 25, "max": 100, "step": 1, "value": 40, "fmt": "usd" }
   ]
 }

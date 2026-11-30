@@ -1,5 +1,5 @@
 {
-  "_howTo": "The /where-it-runs/ page (app/where-it-runs/page.jsx). One column per platform, one row per question. Confirmed by Narmadha 28 Nov 2026: on-prem = VMs or Kubernetes; CubeSimple can run it (managed) on every option; any AI model on any cloud; no other platforms listed; phase 1 in 8 weeks, fully functional in 12 weeks.",
+  "_howTo": "The /where-it-runs/ page (app/where-it-runs/page.jsx). One column per platform, one row per question. Confirmed by Narmadha 28 Nov 2026: on-prem = VMs or Kubernetes; CubeSimple can run it (managed) on every option; any AI model on any cloud; no other platforms listed; pilot weeks 1–4, phase 1 live by week 8, fully live by week 12 (pilot counts toward the 8 weeks).",
   "platforms": [
     { "key": "aws", "name": "AWS", "logo": "/brand/cloud/aws.svg" },
     { "key": "azure", "name": "Microsoft Azure", "logo": "/brand/cloud/azure.svg" },
@@ -14,7 +14,7 @@
     { "icon": "mask", "label": "Data leaving your network", "cells": ["Only masked text, to the AI model you pick", "Only masked text, to the AI model you pick", "Only masked text, to the AI model you pick", "None, with a self-hosted model"] },
     { "icon": "lock", "label": "Sign-in", "all": "Your company single sign-on (SSO)" },
     { "icon": "wallet", "label": "One-time setup", "cells": ["$75K", "$75K", "$75K", "$95K"] },
-    { "icon": "clock", "label": "Go-live", "all": "Phase 1 in 8 weeks · fully live in 12 weeks" }
+    { "icon": "clock", "label": "Go-live", "all": "Pilot weeks 1–4 · phase 1 live by week 8 · fully live by week 12" }
   ],
-  "same": ["A person approves every change", "Personal data masked before AI", "Audit log of every action", "1-click undo", "You own the code"]
+  "same": ["A person approves every change", "Personal data masked before AI", "Audit log of every action", "1-click undo of record changes", "You own the code"]
 }

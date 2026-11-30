@@ -9,7 +9,7 @@ import { PilotMetrics, CustomerQuote } from '../Proof';
 const FACTS = [
   ['25', 'ready-made AI agents for ITSM and ITOM'],
   ['100%', 'of AI changes approved by a person'],
-  ['1-click', 'undo on every change'],
+  ['1-click', 'undo on every record change'],
   ['Any', 'AI model, in your cloud or on-prem'],
 ];
 
@@ -18,7 +18,7 @@ const BENEFITS = [
   ['bolt', 'Faster resolution', 'Investigation and SOP runs are done by AI, so fulfillers start at the answer.'],
   ['clock', 'Hours back for the service desk', 'Fewer duplicates, fewer hand-filled forms, no re-solving known fixes.'],
   ['route', 'Cleaner, better-routed tickets', 'AI prefills category, urgency and details from similar past incidents.'],
-  ['shield', 'Full control', "Nothing changes in ServiceNow without an OK. Every change is listed with undo."],
+  ['shield', 'Full control', "Nothing changes in ServiceNow without an OK. Every change is listed; record changes can be undone."],
   ['loop', 'The loop always closes', 'Employees ask for status any time and see what was done and who fixed it.'],
 ];
 
